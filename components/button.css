@@ -1,13 +1,14 @@
 .ds-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
-  padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid transparent;
+  /* GRE-645: the label sits optically centred, 2px above the line box's middle; height unchanged. */
+  padding: calc(var(--ds-space-3) - 2px) var(--ds-space-4) calc(var(--ds-space-3) + 2px); border: 1px solid transparent;
   border-radius: var(--ds-radius-md); font-weight: 500; line-height: 1; cursor: pointer;
   background: transparent;
   transition: background var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease);
   text-decoration: none; white-space: nowrap;
 }
 /* Must stay below .ds-btn: equal specificity, so this wins by source order only. */
-.ds-btn--sm { padding: var(--ds-space-2) var(--ds-space-4); font-size: var(--ds-text-sm); }
+.ds-btn--sm { padding: calc(var(--ds-space-2) - 1px) var(--ds-space-4) calc(var(--ds-space-2) + 1px); font-size: var(--ds-text-sm); } /* GRE-645: 1px at this size */
 .ds-btn--accent { background: var(--ds-accent-solid); color: var(--ds-on-accent-solid); }
 .ds-btn--accent:hover { background: var(--ds-accent-solid-press); }
 .ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border); }
