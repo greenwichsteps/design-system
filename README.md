@@ -2,6 +2,10 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.11.1: button labels centred by eye
+
+- **A button's label sits optically centred.** A label is mostly lowercase, so its ink sat below the button's middle: 1.5px low on `.ds-btn` and 1px low on `.ds-btn--sm`, measured in Chromium with GT America Medium. `.ds-btn` now takes 2px from its top padding and adds it to the bottom, and `.ds-btn--sm` 1px, so the label rises and the button's height does not change.
+
 ## v0.11.0: menu lists, fieldsets and the phone sidebar foot
 
 - **A menu list has no bullets.** `.ds-menu__list` sets `list-style: none` and `margin: 0`, so a menu written as `<ul>` no longer shows a marker beside each item.
