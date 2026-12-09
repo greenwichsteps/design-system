@@ -2,10 +2,12 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
-## v0.12.0: controls you can see
+## v0.12.0: controls you can see, and a phone menu
 
 - **A control's edge is 3:1.** Fields (`.ds-input`, `.ds-textarea`, `.ds-select`), outlined buttons (`.ds-btn--secondary`) and the toggle's off track now use a new token, `--ds-border-control`: `#8A877F` in light (3.6:1 on white, 3.2:1 on paper) and `#70717A` in dark (3.5:1 on the dark surface). They used the hairline, `--ds-border`, which is 1.4:1 on white and too faint to show where a field is (WCAG 1.4.11).
 - `--ds-border` is unchanged and still draws dividers, cards, lists and tables, which aren't controls.
+
+- **A phone menu for the app shell.** Put the sidebar's brand and a button with `.ds-app__menu-toggle` in `.ds-app__bar`, and everything else in `.ds-app__menu`. Below 720px the sidebar is then one row and the menu opens under it, over the page, while the sidebar has `.is-open`; above 720px the button is hidden and nothing changes. You wire the button: `aria-expanded`, Esc, and closing the menu when an item is chosen. A sidebar without the two wrappers keeps the wrapped row.
 
 This changes how existing pages look: every field and outlined button gets a darker edge. A project theme that sets `--ds-border` for its own controls should set `--ds-border-control` too.
 
