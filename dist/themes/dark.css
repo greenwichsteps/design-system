@@ -6,6 +6,7 @@
   --ds-text: var(--ds-on-ink);
   --ds-text-muted: var(--ds-ink-muted);
   --ds-border: var(--ds-ink-hairline);
+  --ds-border-control: var(--ds-ink-control-line);
   --ds-hover: rgba(255,255,255,0.06);
   --ds-code-bg: var(--ds-surface-raised);
 }

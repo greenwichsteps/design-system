@@ -279,7 +279,7 @@ a { color: inherit; }
 .ds-btn--sm { padding: calc(var(--ds-space-2) - 1px) var(--ds-space-4) calc(var(--ds-space-2) + 1px); font-size: var(--ds-text-sm); } /* GRE-645: 1px at this size */
 .ds-btn--accent { background: var(--ds-accent-solid); color: var(--ds-on-accent-solid); }
 .ds-btn--accent:hover { background: var(--ds-accent-solid-press); }
-.ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border); }
+.ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border-control); }
 .ds-btn--secondary:hover { background: var(--ds-hover); }
 .ds-btn--ghost { background: transparent; color: var(--ds-text); }
 .ds-btn--ghost:hover { background: var(--ds-hover); }
@@ -387,7 +387,7 @@ a { color: inherit; }
 .ds-check input { accent-color: var(--ds-accent); width: 1.1em; height: 1.1em; }
 .ds-toggle { display: inline-block; vertical-align: middle; flex: none; position: relative; width: 42px; height: 24px; }
 .ds-toggle input { position: absolute; opacity: 0; }
-.ds-toggle span { position: absolute; inset: 0; background: var(--ds-border); border-radius: var(--ds-radius-pill); transition: background var(--ds-dur) var(--ds-ease); }
+.ds-toggle span { position: absolute; inset: 0; background: var(--ds-border-control); border-radius: var(--ds-radius-pill); transition: background var(--ds-dur) var(--ds-ease); }
 .ds-toggle span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: var(--ds-surface); border-radius: 50%; transition: transform var(--ds-dur) var(--ds-ease); }
 .ds-toggle input:checked + span { background: var(--ds-accent); }
 .ds-toggle input:checked + span::after { transform: translateX(18px); }

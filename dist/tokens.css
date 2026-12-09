@@ -6,6 +6,8 @@
   --ds-paper: #F4F2EC;
   --ds-white: #FFFFFF;
   --ds-hairline: #DCD9CF;
+  /* GRE-677. The edge of a control (field, outlined button, toggle track): 3:1 on white and on paper. */
+  --ds-control-line: #8A877F;
   --ds-muted-ink: #6E6C66;
   --ds-hover-ink: rgba(18,19,23,0.05);
   /* Neutral palette (dark field) */
@@ -13,6 +15,8 @@
   --ds-ink-muted: #8D8B94;
   --ds-ink-lead: #C9C7CF;
   --ds-ink-hairline: rgba(255,255,255,0.14);
+  /* GRE-677. A control's edge on the dark field: 3:1 on the dark surface and its raised one. */
+  --ds-ink-control-line: #70717A;
   /* Functional */
   --ds-error: #C8462F;
   --ds-success: #2E7D46;
@@ -47,6 +51,8 @@
   --ds-text: var(--ds-ink);
   --ds-text-muted: var(--ds-muted-ink);
   --ds-border: var(--ds-hairline);
+  /* GRE-677. A hairline divides; a control's edge has to be seen (WCAG 1.4.11, 3:1). */
+  --ds-border-control: var(--ds-control-line);
   --ds-hover: var(--ds-hover-ink);
   --ds-danger: var(--ds-error);
   --ds-on-danger: var(--ds-white);
