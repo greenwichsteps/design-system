@@ -487,4 +487,32 @@ describe("app set: browser defaults the kit resets (GRE-642)", () => {
     // Above 720px it stays the column it was.
     expect(flat(".ds-app__sidebar-foot")).toMatchObject({ "flex-direction": "column" });
   });
+
+  // GRE-677. The phone menu: a sidebar with .ds-app__bar and .ds-app__menu is one row on a phone,
+  // with the rest opening over the page; above 720px it is the sidebar it was.
+  describe("the phone menu", () => {
+    it("the toggle is hidden on a wide screen and a 44px button on a phone", () => {
+      // Two classes: a toggle that is also a .ds-btn has that class's display, later in ui.css.
+      expect(flat(".ds-app__bar > .ds-app__menu-toggle")).toMatchObject({ display: "none" });
+      expect(narrow(".ds-app__bar > .ds-app__menu-toggle")).toMatchObject({ display: "inline-flex", "min-height": "44px" });
+      expect(css.indexOf(".ds-btn {"), "control: .ds-btn comes before the app set").toBeGreaterThan(-1);
+    });
+
+    it("on a phone the menu is closed until the sidebar is open, and opens over the page", () => {
+      expect(narrow(".ds-app__menu")).toMatchObject({ display: "none", position: "absolute", top: "100%", background: "var(--ds-surface)" });
+      expect(narrow(".ds-app__sidebar.is-open > .ds-app__menu")).toMatchObject({ display: "flex" });
+      expect(narrow(".ds-app__sidebar:has(> .ds-app__menu)")).toMatchObject({ position: "sticky", top: "0" });
+    });
+
+    it("in the open menu the items are a list of 44px rows, and the foot a column", () => {
+      expect(narrow(".ds-app__menu .ds-sidenav")).toMatchObject({ "flex-direction": "column" });
+      expect(narrow(".ds-app__menu .ds-sidenav__item")).toMatchObject({ width: "100%", "min-height": "44px" });
+      expect(narrow(".ds-app__menu .ds-app__sidebar-foot")).toMatchObject({ "flex-direction": "column" });
+    });
+
+    it("on a wide screen the menu is a column that pushes the foot down, shown with no class", () => {
+      expect(flat(".ds-app__menu")).toMatchObject({ display: "flex", "flex-direction": "column", flex: "1 1 auto" });
+      expect(wide(".ds-app__menu .ds-sidenav")).toMatchObject({ flex: "1 1 auto" });
+    });
+  });
 });

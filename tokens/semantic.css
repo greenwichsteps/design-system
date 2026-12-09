@@ -7,6 +7,8 @@
   --ds-text: var(--ds-ink);
   --ds-text-muted: var(--ds-muted-ink);
   --ds-border: var(--ds-hairline);
+  /* GRE-677. A hairline divides; a control's edge has to be seen (WCAG 1.4.11, 3:1). */
+  --ds-border-control: var(--ds-control-line);
   --ds-hover: var(--ds-hover-ink);
   --ds-danger: var(--ds-error);
   --ds-on-danger: var(--ds-white);

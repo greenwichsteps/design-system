@@ -154,6 +154,46 @@ a { color: inherit; }
   }
 }
 
+/* GRE-677. The phone menu. A sidebar that puts its brand and a menu button in .ds-app__bar and
+   everything else in .ds-app__menu is one row on a phone (about 56px, where the wrapped sidebar
+   took 267px), and the menu opens under it, over the page, when the sidebar has .is-open. The
+   consumer wires the button (aria-expanded, Esc, closing on a choice). Above 720px the button is
+   hidden and the menu is the sidebar as before. A sidebar without these two wrappers keeps the
+   wrapped phone row above. */
+.ds-app__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3); }
+.ds-app__menu { display: flex; flex-direction: column; gap: var(--ds-space-5); flex: 1 1 auto; }
+/* Two classes, so a toggle that is also a .ds-btn (display: inline-flex, later in ui.css) still hides. */
+.ds-app__bar > .ds-app__menu-toggle { display: none; }
+@media (min-width: 721px) {
+  .ds-app__menu .ds-sidenav { flex: 1 1 auto; }
+}
+@media (max-width: 720px) {
+  .ds-app__sidebar:has(> .ds-app__menu) {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-block: var(--ds-space-2);
+  }
+  .ds-app__bar > .ds-app__menu-toggle { display: inline-flex; min-height: 44px; }
+  .ds-app__menu {
+    display: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: var(--ds-space-4) var(--ds-space-3);
+    background: var(--ds-surface);
+    border-bottom: 1px solid var(--ds-border);
+    box-shadow: var(--ds-shadow-pop);
+  }
+  .ds-app__sidebar.is-open > .ds-app__menu { display: flex; }
+  /* In the open menu the items are a list again, one per line, as on a wide screen. */
+  .ds-app__menu .ds-sidenav { flex-direction: column; }
+  .ds-app__menu .ds-sidenav__item { width: 100%; min-height: 44px; }
+  .ds-app__menu .ds-app__sidebar-foot { flex-direction: column; align-items: stretch; }
+}
+
 /* Page header: title and lede on the left, actions on the right, wrapping on a
    narrow screen. The title is the sans face; an app page is not a marketing hero. */
 .ds-pagehead {
@@ -279,7 +319,7 @@ a { color: inherit; }
 .ds-btn--sm { padding: calc(var(--ds-space-2) - 1px) var(--ds-space-4) calc(var(--ds-space-2) + 1px); font-size: var(--ds-text-sm); } /* GRE-645: 1px at this size */
 .ds-btn--accent { background: var(--ds-accent-solid); color: var(--ds-on-accent-solid); }
 .ds-btn--accent:hover { background: var(--ds-accent-solid-press); }
-.ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border); }
+.ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border-control); }
 .ds-btn--secondary:hover { background: var(--ds-hover); }
 .ds-btn--ghost { background: transparent; color: var(--ds-text); }
 .ds-btn--ghost:hover { background: var(--ds-hover); }
@@ -370,7 +410,7 @@ a { color: inherit; }
 .ds-field[data-invalid] .ds-help { color: color-mix(in srgb, var(--ds-danger) 60%, var(--ds-text)); }
 .ds-input, .ds-textarea, .ds-select {
   width: 100%; padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface);
-  color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
+  color: var(--ds-text); border: 1px solid var(--ds-border-control); border-radius: var(--ds-radius-md);
   transition: border-color var(--ds-dur) var(--ds-ease);
 }
 .ds-select {
@@ -387,7 +427,7 @@ a { color: inherit; }
 .ds-check input { accent-color: var(--ds-accent); width: 1.1em; height: 1.1em; }
 .ds-toggle { display: inline-block; vertical-align: middle; flex: none; position: relative; width: 42px; height: 24px; }
 .ds-toggle input { position: absolute; opacity: 0; }
-.ds-toggle span { position: absolute; inset: 0; background: var(--ds-border); border-radius: var(--ds-radius-pill); transition: background var(--ds-dur) var(--ds-ease); }
+.ds-toggle span { position: absolute; inset: 0; background: var(--ds-border-control); border-radius: var(--ds-radius-pill); transition: background var(--ds-dur) var(--ds-ease); }
 .ds-toggle span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: var(--ds-surface); border-radius: 50%; transition: transform var(--ds-dur) var(--ds-ease); }
 .ds-toggle input:checked + span { background: var(--ds-accent); }
 .ds-toggle input:checked + span::after { transform: translateX(18px); }
