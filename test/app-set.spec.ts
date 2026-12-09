@@ -492,8 +492,10 @@ describe("app set: browser defaults the kit resets (GRE-642)", () => {
   // with the rest opening over the page; above 720px it is the sidebar it was.
   describe("the phone menu", () => {
     it("the toggle is hidden on a wide screen and a 44px button on a phone", () => {
-      expect(flat(".ds-app__menu-toggle")).toMatchObject({ display: "none" });
-      expect(narrow(".ds-app__menu-toggle")).toMatchObject({ display: "inline-flex", "min-height": "44px" });
+      // Two classes: a toggle that is also a .ds-btn has that class's display, later in ui.css.
+      expect(flat(".ds-app__bar > .ds-app__menu-toggle")).toMatchObject({ display: "none" });
+      expect(narrow(".ds-app__bar > .ds-app__menu-toggle")).toMatchObject({ display: "inline-flex", "min-height": "44px" });
+      expect(css.indexOf(".ds-btn {"), "control: .ds-btn comes before the app set").toBeGreaterThan(-1);
     });
 
     it("on a phone the menu is closed until the sidebar is open, and opens over the page", () => {
