@@ -290,10 +290,12 @@ describe("app set: page header and list", () => {
     expect(d["font-family"]).not.toMatch(/display/);
   });
 
-  it("shrinks a lede to 16px inside a page header with one dedicated rule", () => {
+  it("shrinks a lede to 16px inside a page header or the app scope with one dedicated rule", () => {
     const hits = flatRules.filter((r) => r.selectors.includes(".ds-pagehead .ds-lede"));
     expect(hits).toHaveLength(1);
-    expect(hits[0].selectors).toEqual([".ds-pagehead .ds-lede"]);
+    // :is(), at two classes, so it beats type.css's one-class .ds-lede, which sorts after app.css.
+    // Compared as text: the selector list is split on every comma, including the one inside :is().
+    expect(hits[0].raw.replace(/\s+/g, " ")).toBe(".ds-pagehead .ds-lede, :is(.ds-app, .ds-app-scope) .ds-lede");
     expect(decls(hits[0].body)["font-size"]).toBe("var(--ds-text-base)");
     // The marketing lede is left alone.
     expect(flat(".ds-lede")["font-size"]).toBe("var(--ds-text-lg)");
@@ -406,20 +408,22 @@ describe("app set: settings sections and message", () => {
   });
 });
 
-// A margin on any other app rule ties the three stack margin rules on specificity
-// (0,1,0) and wins by source order, silently cancelling the gap for that element.
-// reset.css already zeroes margins, so those three rules are the only place a margin
-// belongs.
-const STACK_MARGIN_RULES = [".ds-stack > * + *", ".ds-stack--tight > * + *", ".ds-stack--loose > * + *"];
+// A block-axis margin on any other app rule ties the three stack margin rules on
+// specificity (0,1,0) and wins by source order, silently cancelling the gap for that
+// element. reset.css already zeroes margins, so those three rules are the only place a
+// block margin belongs, plus the one rule whose job is to cancel the gap: an empty live
+// region. An inline-axis margin cannot touch the stack's block-start gap.
+const STACK_MARGIN_RULES = [".ds-stack > * + *", ".ds-stack--tight > * + *", ".ds-stack--loose > * + *", '.ds-stack > [role="status"]:empty'];
+const BLOCK_MARGIN = /^margin(-top|-bottom|-block|-block-start|-block-end)?$/;
 describe("app set: margins belong to the stack", () => {
-  it("declares no margin property outside the stack rule, flat or in a media query", () => {
+  it("declares no block margin outside the stack rules, flat or in a media query", () => {
     const src = stripComments(readFileSync(join(root, "components/app.css"), "utf8"));
     const parts = splitMedia(src, QUERY);
     const all = [...parseRules(parts.flat), ...parts.media.flatMap(parseRules)];
     expect(all.length).toBeGreaterThan(10);
     const offenders = all
       .filter((r) => !(r.selectors.length === 1 && STACK_MARGIN_RULES.includes(r.selectors[0])))
-      .flatMap((r) => Object.keys(decls(r.body)).filter((p) => /^margin/.test(p)).map((p) => `${r.selectors.join(", ")} sets ${p}`));
+      .flatMap((r) => Object.keys(decls(r.body)).filter((p) => BLOCK_MARGIN.test(p)).map((p) => `${r.selectors.join(", ")} sets ${p}`));
     expect(offenders).toEqual([]);
   });
 });

@@ -30,7 +30,9 @@
 [data-ds-nav-toggle] { display: none; flex-shrink: 0; align-items: center; justify-content: center; }
 @media (max-width: 720px) { [data-ds-nav-toggle] { display: inline-flex; } }
 .ds-footer { border-top: 1px solid var(--ds-border); padding: var(--ds-space-8) 0; color: var(--ds-text-muted); }
-.ds-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+/* GRE-736. minmax(0, 1fr) and min-width: 0 let the main column shrink below its content's width, so
+   a long command wraps inside its box on a phone instead of widening the page. */
+.ds-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
 .ds-shell__side { border-right: 1px solid var(--ds-border); padding: var(--ds-space-5); }
-.ds-shell__main { padding: var(--ds-space-6); }
-@media (max-width: 720px) { .ds-shell { grid-template-columns: 1fr; } .ds-shell__side { display: none; } }
+.ds-shell__main { min-width: 0; padding: var(--ds-space-6); }
+@media (max-width: 720px) { .ds-shell { grid-template-columns: minmax(0, 1fr); } .ds-shell__side { display: none; } }

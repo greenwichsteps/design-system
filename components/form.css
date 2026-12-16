@@ -19,7 +19,8 @@
 .ds-field[data-invalid] :is(.ds-input, .ds-textarea, .ds-select) { border-color: var(--ds-danger); }
 .ds-textarea { min-height: 6rem; resize: vertical; }
 .ds-check { display: inline-flex; align-items: center; gap: var(--ds-space-2); cursor: pointer; }
-.ds-check input { accent-color: var(--ds-accent); width: 1.1em; height: 1.1em; }
+/* flex: none, so the box keeps its size when the label wraps (it was squashed to 13px). GRE-736. */
+.ds-check input { accent-color: var(--ds-accent); width: 1.1em; height: 1.1em; flex: none; }
 .ds-toggle { display: inline-block; vertical-align: middle; flex: none; position: relative; width: 42px; height: 24px; }
 .ds-toggle input { position: absolute; opacity: 0; }
 .ds-toggle span { position: absolute; inset: 0; background: var(--ds-border-control); border-radius: var(--ds-radius-pill); transition: background var(--ds-dur) var(--ds-ease); }

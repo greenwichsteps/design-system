@@ -4,7 +4,10 @@
 * { margin: 0; }
 /* --ds-header-h is written by initStickyHeader from the measured bar. The 0px
    default keeps this inert on pages with no sticky header. */
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--ds-header-h, 0px); }
+/* GRE-736. color-scheme tells the browser which way its own controls and scrollbars draw. Without
+   it they stay light on a dark page. themes/dark.css sets dark; an attribute selector outranks this
+   type selector, so the order the files load in does not matter. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--ds-header-h, 0px); color-scheme: light; }
 body {
   background: var(--ds-bg); color: var(--ds-text);
   font-family: var(--ds-font-sans);
@@ -39,6 +42,9 @@ a { color: inherit; }
 .ds-stack > * + * { margin-block-start: var(--ds-space-4); }
 .ds-stack--tight > * + * { margin-block-start: var(--ds-space-2); }
 .ds-stack--loose > * + * { margin-block-start: var(--ds-space-6); }
+/* GRE-736. An empty live region stays in the tree so it can announce, but it takes no stack gap:
+   inside a padded card that margin cannot collapse and shows as space above the last control. */
+.ds-stack > [role="status"]:empty { margin-block-start: 0; }
 
 /* Application screens use tighter corners than the marketing site. The tokens are
    overridden here so every component inside inherits them with no extra class. The
@@ -111,6 +117,10 @@ a { color: inherit; }
   flex-direction: column;
   gap: var(--ds-space-3);
 }
+/* GRE-736. One left edge down the sidebar: the nav items' text, inset by their padding. A note or a
+   button in the foot starts there too. */
+.ds-app__sidebar-foot .ds-note { padding-inline: var(--ds-space-3); }
+.ds-app__sidebar-foot .ds-btn { margin-inline-start: var(--ds-space-3); }
 
 /* Above 720px the sidebar stays in view while the page scrolls and scrolls itself if it
    is taller than the viewport. The nav grows to fill it, which pushes the foot to the
@@ -210,8 +220,11 @@ a { color: inherit; }
   font-weight: 700; /* the sans family ships 400/500/700, so 600 would only round up */
   line-height: 1.2;
 }
-/* App page ledes read at 16px under the 24px title. The marketing lede stays 20px. */
-.ds-pagehead .ds-lede { font-size: var(--ds-text-base); }
+/* App page ledes read at 16px under the 24px title. The marketing lede stays 20px. GRE-736: anywhere
+   in the app scope, so a screen outside the shell that opts in with .ds-app-scope gets it too. :is(), not
+   :where(): app.css sorts before type.css, so at one class the marketing size would win. */
+.ds-pagehead .ds-lede,
+:is(.ds-app, .ds-app-scope) .ds-lede { font-size: var(--ds-text-base); }
 .ds-pagehead__actions {
   display: flex;
   flex-wrap: wrap;
@@ -292,6 +305,19 @@ a { color: inherit; }
   color: color-mix(in srgb, var(--ds-success-fg) 60%, var(--ds-text));
 }
 
+/* GRE-736. Tap targets of at least 44px on a phone: a small button, a side-nav item, and a link-style
+   button that stands alone (one inside a sentence keeps the sentence's line). Scoped to the app,
+   because a marketing nav fits its small buttons to the pixel at 320px. */
+@media (max-width: 720px) {
+  :where(.ds-app, .ds-app-scope) :is(.ds-btn--sm, .ds-sidenav__item) { min-block-size: 44px; }
+  :where(.ds-app, .ds-app-scope) :is(div, li) > .ds-link:where(button):only-child { min-block-size: 44px; display: inline-flex; align-items: center; }
+}
+/* GRE-736. Under 460px a list inside a settings section pads its rows less, or a row's buttons get
+   about 210px at 375px and stack one per line. */
+@media (max-width: 460px) {
+  .ds-settings .ds-list__row { padding-inline: var(--ds-space-3); }
+}
+
 
 /* badge.css */
 /* Success and danger text is the tone mixed 60/40 into the page text colour, as .ds-message does: the raw tone
@@ -308,15 +334,18 @@ a { color: inherit; }
 /* button.css */
 .ds-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
-  /* GRE-645: the label sits optically centred, 2px above the line box's middle; height unchanged. */
+  /* GRE-645: the label sits optically centred, 2px above the line box's middle.
+     GRE-736: the same line box, padding and border as .ds-input (line-height 1.5, --ds-space-3, 1px),
+     so a button is as tall as the field beside it (50px at 16px) at any font size. The half-leading
+     is equal above and below, so the 2px optical shift still holds. */
   padding: calc(var(--ds-space-3) - 2px) var(--ds-space-4) calc(var(--ds-space-3) + 2px); border: 1px solid transparent;
-  border-radius: var(--ds-radius-md); font-weight: 500; line-height: 1; cursor: pointer;
+  border-radius: var(--ds-radius-md); font-weight: 500; line-height: 1.5; cursor: pointer;
   background: transparent;
   transition: background var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease);
   text-decoration: none; white-space: nowrap;
 }
 /* Must stay below .ds-btn: equal specificity, so this wins by source order only. */
-.ds-btn--sm { padding: calc(var(--ds-space-2) - 1px) var(--ds-space-4) calc(var(--ds-space-2) + 1px); font-size: var(--ds-text-sm); } /* GRE-645: 1px at this size */
+.ds-btn--sm { padding: calc(var(--ds-space-2) - 1px) var(--ds-space-4) calc(var(--ds-space-2) + 1px); font-size: var(--ds-text-sm); line-height: 1; } /* GRE-645: 1px at this size. GRE-736: --sm keeps its 32px. */
 .ds-btn--accent { background: var(--ds-accent-solid); color: var(--ds-on-accent-solid); }
 .ds-btn--accent:hover { background: var(--ds-accent-solid-press); }
 .ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border-control); }
@@ -324,7 +353,8 @@ a { color: inherit; }
 .ds-btn--ghost { background: transparent; color: var(--ds-text); }
 .ds-btn--ghost:hover { background: var(--ds-hover); }
 .ds-btn--danger { background: var(--ds-danger); color: var(--ds-on-danger); }
-.ds-btn:disabled, .ds-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+/* cursor: default as well as pointer-events, so the computed style does not still say clickable. GRE-736. */
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; cursor: default; }
 .ds-btn[data-loading] { color: transparent; position: relative; }
 .ds-btn[data-loading]::after {
   content: ""; position: absolute; width: 1em; height: 1em; border-radius: 50%;
@@ -336,6 +366,10 @@ a { color: inherit; }
   background: transparent; border-radius: var(--ds-radius-md); color: var(--ds-text); cursor: pointer; }
 .ds-iconbtn:hover { background: var(--ds-hover); }
 .ds-link { color: var(--ds-accent-text); text-decoration: underline; text-underline-offset: 2px; }
+/* GRE-736. A link that is a <button> (it acts, it does not go anywhere) drops the button chrome and
+   takes the size of the text it sits in, as a link does. :where() keeps it at one class, so a
+   consumer's own class on the same button (a bolder weight, say) still wins by source order. */
+.ds-link:where(button) { background: transparent; border: 0; padding: 0; font: inherit; cursor: pointer; }
 
 
 /* card.css */
@@ -358,6 +392,9 @@ a { color: inherit; }
 .ds-code:has(> .ds-code__copy) { display: flex; align-items: flex-start; gap: var(--ds-space-3); }
 .ds-code:has(> .ds-code__copy) > .ds-code__copy { position: static; order: 1; flex: none; }
 .ds-code:has(> .ds-code__copy) > :not(.ds-code__copy) { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-wrap: anywhere; }
+/* GRE-736. Under 460px Copy goes under the code, so the code's lines are not squeezed round it
+   mid-word. order: 1 above already puts it last. */
+@media (max-width: 460px) { .ds-code:has(> .ds-code__copy) { flex-direction: column; } }
 
 
 /* footer.css */
@@ -424,7 +461,8 @@ a { color: inherit; }
 .ds-field[data-invalid] :is(.ds-input, .ds-textarea, .ds-select) { border-color: var(--ds-danger); }
 .ds-textarea { min-height: 6rem; resize: vertical; }
 .ds-check { display: inline-flex; align-items: center; gap: var(--ds-space-2); cursor: pointer; }
-.ds-check input { accent-color: var(--ds-accent); width: 1.1em; height: 1.1em; }
+/* flex: none, so the box keeps its size when the label wraps (it was squashed to 13px). GRE-736. */
+.ds-check input { accent-color: var(--ds-accent); width: 1.1em; height: 1.1em; flex: none; }
 .ds-toggle { display: inline-block; vertical-align: middle; flex: none; position: relative; width: 42px; height: 24px; }
 .ds-toggle input { position: absolute; opacity: 0; }
 .ds-toggle span { position: absolute; inset: 0; background: var(--ds-border-control); border-radius: var(--ds-radius-pill); transition: background var(--ds-dur) var(--ds-ease); }
@@ -515,10 +553,12 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
 [data-ds-nav-toggle] { display: none; flex-shrink: 0; align-items: center; justify-content: center; }
 @media (max-width: 720px) { [data-ds-nav-toggle] { display: inline-flex; } }
 .ds-footer { border-top: 1px solid var(--ds-border); padding: var(--ds-space-8) 0; color: var(--ds-text-muted); }
-.ds-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+/* GRE-736. minmax(0, 1fr) and min-width: 0 let the main column shrink below its content's width, so
+   a long command wraps inside its box on a phone instead of widening the page. */
+.ds-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
 .ds-shell__side { border-right: 1px solid var(--ds-border); padding: var(--ds-space-5); }
-.ds-shell__main { padding: var(--ds-space-6); }
-@media (max-width: 720px) { .ds-shell { grid-template-columns: 1fr; } .ds-shell__side { display: none; } }
+.ds-shell__main { min-width: 0; padding: var(--ds-space-6); }
+@media (max-width: 720px) { .ds-shell { grid-template-columns: minmax(0, 1fr); } .ds-shell__side { display: none; } }
 
 
 /* misc.css */
@@ -530,7 +570,9 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
 
 
 /* overlay.css */
-dialog.ds-modal { border: 0; border-radius: var(--ds-radius-lg); padding: var(--ds-space-6); max-width: 480px; width: calc(100% - var(--ds-space-8)); background: var(--ds-surface); color: var(--ds-text); box-shadow: var(--ds-shadow-pop); }
+/* GRE-736. margin: auto puts back the browser's own centring of a modal <dialog>, which reset.css's
+   * { margin: 0 } takes away: without it the dialog opens in the window's top-left corner. */
+dialog.ds-modal { margin: auto; border: 0; border-radius: var(--ds-radius-lg); padding: var(--ds-space-6); max-width: 480px; width: calc(100% - var(--ds-space-8)); background: var(--ds-surface); color: var(--ds-text); box-shadow: var(--ds-shadow-pop); }
 dialog.ds-modal::backdrop { background: var(--ds-scrim); }
 .ds-modal > * + * { margin-top: var(--ds-space-4); }
 .ds-menu { position: relative; display: inline-block; }

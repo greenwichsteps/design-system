@@ -1,14 +1,17 @@
 .ds-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
-  /* GRE-645: the label sits optically centred, 2px above the line box's middle; height unchanged. */
+  /* GRE-645: the label sits optically centred, 2px above the line box's middle.
+     GRE-736: the same line box, padding and border as .ds-input (line-height 1.5, --ds-space-3, 1px),
+     so a button is as tall as the field beside it (50px at 16px) at any font size. The half-leading
+     is equal above and below, so the 2px optical shift still holds. */
   padding: calc(var(--ds-space-3) - 2px) var(--ds-space-4) calc(var(--ds-space-3) + 2px); border: 1px solid transparent;
-  border-radius: var(--ds-radius-md); font-weight: 500; line-height: 1; cursor: pointer;
+  border-radius: var(--ds-radius-md); font-weight: 500; line-height: 1.5; cursor: pointer;
   background: transparent;
   transition: background var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease);
   text-decoration: none; white-space: nowrap;
 }
 /* Must stay below .ds-btn: equal specificity, so this wins by source order only. */
-.ds-btn--sm { padding: calc(var(--ds-space-2) - 1px) var(--ds-space-4) calc(var(--ds-space-2) + 1px); font-size: var(--ds-text-sm); } /* GRE-645: 1px at this size */
+.ds-btn--sm { padding: calc(var(--ds-space-2) - 1px) var(--ds-space-4) calc(var(--ds-space-2) + 1px); font-size: var(--ds-text-sm); line-height: 1; } /* GRE-645: 1px at this size. GRE-736: --sm keeps its 32px. */
 .ds-btn--accent { background: var(--ds-accent-solid); color: var(--ds-on-accent-solid); }
 .ds-btn--accent:hover { background: var(--ds-accent-solid-press); }
 .ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border-control); }
@@ -16,7 +19,8 @@
 .ds-btn--ghost { background: transparent; color: var(--ds-text); }
 .ds-btn--ghost:hover { background: var(--ds-hover); }
 .ds-btn--danger { background: var(--ds-danger); color: var(--ds-on-danger); }
-.ds-btn:disabled, .ds-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+/* cursor: default as well as pointer-events, so the computed style does not still say clickable. GRE-736. */
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; cursor: default; }
 .ds-btn[data-loading] { color: transparent; position: relative; }
 .ds-btn[data-loading]::after {
   content: ""; position: absolute; width: 1em; height: 1em; border-radius: 50%;
@@ -28,3 +32,7 @@
   background: transparent; border-radius: var(--ds-radius-md); color: var(--ds-text); cursor: pointer; }
 .ds-iconbtn:hover { background: var(--ds-hover); }
 .ds-link { color: var(--ds-accent-text); text-decoration: underline; text-underline-offset: 2px; }
+/* GRE-736. A link that is a <button> (it acts, it does not go anywhere) drops the button chrome and
+   takes the size of the text it sits in, as a link does. :where() keeps it at one class, so a
+   consumer's own class on the same button (a bolder weight, say) still wins by source order. */
+.ds-link:where(button) { background: transparent; border: 0; padding: 0; font: inherit; cursor: pointer; }

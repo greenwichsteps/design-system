@@ -2,6 +2,17 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.13.0: buttons as tall as fields, and base fixes
+
+- **A button is as tall as a field.** `.ds-btn` takes the field's line box (`line-height: 1.5`) and the same padding total and border as `.ds-input`, so it is 50px at 16px, up from 42px, and a button beside a field lines up with it at any font size. The label keeps its 2px optical lift. `.ds-btn--sm` keeps its 32px.
+- **The browser's own controls follow the theme.** `html` declares `color-scheme: light` and `themes/dark.css` declares `dark`, so scrollbars, native pickers and form controls draw dark on a dark page.
+- **A modal dialog opens in the middle of the window.** `dialog.ds-modal` takes `margin: auto`, which the reset's `* { margin: 0 }` had taken away.
+- **A link that is a `<button>` looks like a link.** `.ds-link` on a `<button>` drops the button's background, border and padding and takes the size of the text around it. It is one class of specificity, so a class of your own on the same button still wins.
+- **Smaller fixes:** an empty `[role="status"]` in a `.ds-stack` takes no gap; a `.ds-check` box keeps its size when its label wraps; a disabled `.ds-btn` reports `cursor: default`; `.ds-shell`'s main column can shrink below its content; a `.ds-lede` is 16px anywhere under `.ds-app` or `.ds-app-scope`; notes and buttons in `.ds-app__sidebar-foot` start at the nav text's edge.
+- **Phones:** inside `.ds-app` or `.ds-app-scope`, below 720px, `.ds-btn--sm`, `.ds-sidenav__item` and a link-button that stands alone are at least 44px tall. Marketing pages are left alone, because their navs fit small buttons to the pixel. Below 460px a `.ds-code` with Copy puts the button under the code, and a `.ds-list` row inside `.ds-settings` pads less.
+
+This changes how existing pages look: every regular button is 8px taller, a dark page's scrollbars turn dark, and an open modal moves to the centre.
+
 ## v0.12.0: controls you can see, and a phone menu
 
 - **A control's edge is 3:1.** Fields (`.ds-input`, `.ds-textarea`, `.ds-select`), outlined buttons (`.ds-btn--secondary`) and the toggle's off track now use a new token, `--ds-border-control`: `#8A877F` in light (3.6:1 on white, 3.2:1 on paper) and `#70717A` in dark (3.5:1 on the dark surface). They used the hairline, `--ds-border`, which is 1.4:1 on white and too faint to show where a field is (WCAG 1.4.11).
