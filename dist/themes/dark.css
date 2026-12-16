@@ -1,5 +1,6 @@
 /* Dark theme — the one non-brand override axis. Applied via [data-theme="dark"]. */
 [data-theme="dark"] {
+  color-scheme: dark; /* GRE-736: the browser's own controls and scrollbars draw dark too */
   --ds-bg: var(--ds-ink);
   --ds-surface: var(--ds-ink-raised);
   --ds-surface-raised: #24252C;

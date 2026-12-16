@@ -11,3 +11,6 @@
 .ds-code:has(> .ds-code__copy) { display: flex; align-items: flex-start; gap: var(--ds-space-3); }
 .ds-code:has(> .ds-code__copy) > .ds-code__copy { position: static; order: 1; flex: none; }
 .ds-code:has(> .ds-code__copy) > :not(.ds-code__copy) { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-wrap: anywhere; }
+/* GRE-736. Under 460px Copy goes under the code, so the code's lines are not squeezed round it
+   mid-word. order: 1 above already puts it last. */
+@media (max-width: 460px) { .ds-code:has(> .ds-code__copy) { flex-direction: column; } }

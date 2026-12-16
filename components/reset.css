@@ -3,7 +3,10 @@
 * { margin: 0; }
 /* --ds-header-h is written by initStickyHeader from the measured bar. The 0px
    default keeps this inert on pages with no sticky header. */
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--ds-header-h, 0px); }
+/* GRE-736. color-scheme tells the browser which way its own controls and scrollbars draw. Without
+   it they stay light on a dark page. themes/dark.css sets dark; an attribute selector outranks this
+   type selector, so the order the files load in does not matter. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--ds-header-h, 0px); color-scheme: light; }
 body {
   background: var(--ds-bg); color: var(--ds-text);
   font-family: var(--ds-font-sans);
