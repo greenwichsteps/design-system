@@ -24,10 +24,8 @@ const setsMargin = (selector: string) =>
 const NARROW = "(max-width: 460px)";
 
 describe("v0.15.0 layout primitives", () => {
-  it("lays a cluster out as a wrapping, start-aligned, centred row with a space-3 gap", () => {
-    expect(at(".ds-cluster")).toEqual({
-      display: "flex", "flex-wrap": "wrap", "align-items": "center", "justify-content": "flex-start", gap: "var(--ds-space-3)",
-    });
+  it("lays a cluster out as a wrapping, centred row with a space-3 gap, starting at the left by default", () => {
+    expect(at(".ds-cluster")).toEqual({ display: "flex", "flex-wrap": "wrap", "align-items": "center", gap: "var(--ds-space-3)" });
     expect(setsMargin(".ds-cluster"), "a cluster in a stack keeps the stack's gap").toBe(false);
   });
 

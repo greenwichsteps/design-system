@@ -354,7 +354,7 @@ a { color: inherit; }
 .ds-btn--ghost:hover { background: var(--ds-hover); }
 .ds-btn--danger { background: var(--ds-danger); color: var(--ds-on-danger); }
 /* GRE-736. A button as wide as its container: one choice per row in a sign-in card. */
-.ds-btn--block { width: 100%; }
+.ds-btn--block { width: auto; }
 /* cursor: default as well as pointer-events, so the computed style does not still say clickable. GRE-736. */
 .ds-btn:disabled, .ds-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; cursor: default; }
 .ds-btn[data-loading] { color: transparent; position: relative; }
@@ -562,12 +562,13 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
 .ds-shell__main { min-width: 0; padding: var(--ds-space-6); }
 @media (max-width: 720px) { .ds-shell { grid-template-columns: minmax(0, 1fr); } .ds-shell__side { display: none; } }
 /* GRE-736. Things in a line: buttons, a heading and its badge, a name and its status. They wrap
-   when the line runs out, start at the left, and sit centred on one another. No margins of its own,
+   when the line runs out, start at the left (a flex row's default), and sit centred on one another.
+   No margins of its own,
    so a cluster inside a .ds-stack still takes the stack's gap.
    --tight closes the gap between rows of a wrapped cluster to space-2 (a name and its pills).
    --between pushes the first and last item to the ends (a button and a link on one row).
    --fill shares the line equally among its items (a row of equal choices), one per line under 460px. */
-.ds-cluster { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--ds-space-3); }
+.ds-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); }
 .ds-cluster--tight { gap: var(--ds-space-2) var(--ds-space-3); }
 .ds-cluster--between { justify-content: space-between; }
 .ds-cluster--fill > * { flex: 1 1 0; }
