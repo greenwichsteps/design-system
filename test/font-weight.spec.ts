@@ -6,10 +6,13 @@ const root = join(__dirname, "..");
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 
 // --ds-font-display: 'Canela', Georgia, serif  ->  display: "Canela"
+// The faces are set by each brand's theme (GRE-736); the base's fallbacks name none.
 function fontTokenFamilies(): Record<string, string> {
   const out: Record<string, string> = {};
-  const src = read("tokens/primitives.css");
-  for (const m of src.matchAll(/--ds-font-([\w-]+)\s*:\s*'([^']+)'/g)) out[m[1]] = m[2];
+  for (const theme of ["themes/burnside.css", "themes/farnsworth.css"]) {
+    const src = read(theme);
+    for (const m of src.matchAll(/--ds-font-([\w-]+)\s*:\s*'([^']+)'/g)) out[m[1]] = m[2];
+  }
   return out;
 }
 
@@ -43,6 +46,8 @@ function ruleBlocks(): Array<{ file: string; selector: string; decls: string }> 
 describe("font weights are backed by a real face", () => {
   it("never requests a weight the family does not ship", () => {
     const families = fontTokenFamilies();
+    // With no families found every rule below is skipped and the test passes on nothing.
+    expect(Object.keys(families).sort()).toEqual(["compressed", "display", "mono", "sans", "serif-text"]);
     const faces = declaredFaces();
     const offenders: string[] = [];
 

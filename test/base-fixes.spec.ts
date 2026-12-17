@@ -118,8 +118,8 @@ describe("v0.13.0 base fixes", () => {
   });
 
   it("gives small buttons, side-nav items and a lone link button 44px on a phone, in the app scope only", () => {
-    expect(at(":where(.ds-app, .ds-app-scope) :is(.ds-btn--sm, .ds-sidenav__item)", PHONE)["min-block-size"]).toBe("44px");
-    expect(at(":where(.ds-app, .ds-app-scope) :is(div, li) > .ds-link:where(button):only-child", PHONE)["min-block-size"]).toBe("44px");
+    expect(at(":where(.ds-app, .ds-app-scope) :is(.ds-btn--sm, .ds-sidenav__item)", PHONE)["min-block-size"]).toBe("var(--ds-tap-min)");
+    expect(at(":where(.ds-app, .ds-app-scope) :is(div, li) > .ds-link:where(button):only-child", PHONE)["min-block-size"]).toBe("var(--ds-tap-min)");
     // A marketing nav fits its small buttons to the pixel at 320px: nothing outside the app scope
     // may set a minimum height on .ds-btn--sm.
     const leaks = all.filter((r) => /\.ds-btn--sm/.test(r.selector) && !/\.ds-app/.test(r.selector) && ("min-block-size" in r.decls || "min-height" in r.decls));

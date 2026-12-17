@@ -2,6 +2,19 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.14.0: tokens for what the sites hard-coded
+
+Every new token equals the value the sites wrote by hand, so this release changes nothing on screen.
+
+- **Spacing:** `--ds-space-9` (56px) and `--ds-space-12` (80px). Three names for a marketing section's rhythm read them: `--ds-section-pad` (5rem), `--ds-section-pad-sm` (3.5rem, for phones) and `--ds-section-head-gap` (3.5rem, between the heading block and the content). They are in rem so they grow with a reader's default font size. `.ds-section` does not use them yet.
+- **Sizes:** `--ds-tap-min` (44px), now behind every 44px phone target in the kit, and `--ds-control-h`, the height of a field: `calc(1lh + 2 * var(--ds-space-3) + 2px)`, 50px at 16px. `1lh` resolves where the token is used, so it follows that element's font size.
+- **Type:** `--ds-text-title` (1.5rem, the app page title), `--ds-text-section` (3rem) and `--ds-text-section-sm` (2.25rem) for a marketing section title, `--ds-text-lede-sm` (1.0625rem) for the intro under it on a phone, and `--ds-text-hero`, `clamp(2.25rem, 5.5vw, 4rem)`.
+- **Measures:** `--ds-measure-intro` (40rem), `--ds-measure-lede` (52ch), `--ds-measure-prose` (68ch, now behind `.ds-prose`) and `--ds-measure-column` (480px, now behind `dialog.ds-modal`). A `ch` measure counts the characters of the element that uses it.
+- **Typefaces belong to the theme.** The five `--ds-font-*` stacks moved from the shared tokens into `themes/burnside.css` and `themes/farnsworth.css`, with the same values, so both brands draw exactly as before. The shared tokens keep system-font fallbacks that name no brand face. A page that loads `tokens.css` without a brand theme now draws in system fonts.
+- **Brand:** `themes/burnside.css` sets `--ds-brand-side-h` (22px), the mark in an app sidebar.
+- **Breakpoints:** `ui.mjs` exports `breakpoints`, `{ narrow: 460, phone: 720, wide: 1000 }`. The kit's CSS breaks at `max-width: 460px` and `max-width: 720px`; `wide` is for a four-column footer that goes two-up at `max-width: 999px`. CSS cannot read a custom property inside a media query, so these are numbers for script.
+- `.ds-sidenav__item` reads `--ds-text-sm` (14px at 16px) instead of a fixed `14px`, so it now follows a reader's browser font size like the text around it.
+
 ## v0.13.0: buttons as tall as fields, and base fixes
 
 - **A button is as tall as a field.** `.ds-btn` takes the field's line box (`line-height: 1.5`) and the same padding total and border as `.ds-input`, so it is 50px at 16px, up from 42px, and a button beside a field lines up with it at any font size. The label keeps its 2px optical lift. `.ds-btn--sm` keeps its 32px.
