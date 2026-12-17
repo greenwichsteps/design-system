@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { rules } from "./css-rules";
 
 // GRE-736, v0.13.0. Base fixes that both Burnside apps carried as local overrides. Each is asserted
 // against the built CSS with comments stripped, by exact selector and the media query it sits in,
@@ -10,41 +11,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 const ui = strip(readFileSync(join(root, "dist/ui.css"), "utf8"));
 const dark = strip(readFileSync(join(root, "dist/themes/dark.css"), "utf8"));
-
-type Rule = { media: string; selector: string; decls: Record<string, string> };
-
-// Walks the sheet by brace depth, so a rule inside @media carries its query and a flat rule ""
-function rules(css: string): Rule[] {
-  const out: Rule[] = [];
-  const walk = (s: string, media: string) => {
-    let i = 0;
-    while (i < s.length) {
-      const open = s.indexOf("{", i);
-      if (open === -1) break;
-      const head = s.slice(i, open).trim();
-      let depth = 1;
-      let j = open + 1;
-      while (depth > 0 && j < s.length) {
-        if (s[j] === "{") depth++;
-        else if (s[j] === "}") depth--;
-        j++;
-      }
-      const body = s.slice(open + 1, j - 1);
-      if (head.startsWith("@media")) walk(body, head.replace(/^@media\s*/, "").replace(/\s+/g, " "));
-      else if (!head.startsWith("@")) {
-        const decls: Record<string, string> = {};
-        for (const d of body.split(";")) {
-          const k = d.indexOf(":");
-          if (k > 0) decls[d.slice(0, k).trim()] = d.slice(k + 1).trim();
-        }
-        out.push({ media, selector: head.replace(/\s+/g, " "), decls });
-      }
-      i = j;
-    }
-  };
-  walk(css, "");
-  return out;
-}
 
 const all = rules(ui);
 // The declarations every rule with exactly this selector, in exactly this query, sets.

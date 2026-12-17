@@ -8,3 +8,10 @@
 .ds-lede { font-size: var(--ds-text-lg); color: var(--ds-text-muted); line-height: 1.4; margin-top: var(--ds-space-3); }
 /* Small print: footnotes, asides, the line beside a price. Unlike .ds-help it is not tied to a form field. */
 .ds-note { font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+/* GRE-736. Headings below .ds-h2, in the sans. The sans ships 400, 500 and 700, so a heading's
+   weight is 700: a 600 renders at 700 anyway. No margin and no line height of their own: the reset
+   zeroes the margin, the stack spaces them, and they keep the text's line height.
+   .ds-h3 is 1.17rem, the size a browser gives a bare <h3> at the default font size, which is
+   what the pages these came from drew. .ds-h4 is the body size, for a subhead inside a section. */
+.ds-h3 { font-family: var(--ds-font-sans); font-size: 1.17rem; font-weight: 700; }
+.ds-h4 { font-family: var(--ds-font-sans); font-size: var(--ds-text-base); font-weight: 700; }

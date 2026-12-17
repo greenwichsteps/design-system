@@ -19,6 +19,8 @@
 .ds-btn--ghost { background: transparent; color: var(--ds-text); }
 .ds-btn--ghost:hover { background: var(--ds-hover); }
 .ds-btn--danger { background: var(--ds-danger); color: var(--ds-on-danger); }
+/* GRE-736. A button as wide as its container: one choice per row in a sign-in card. */
+.ds-btn--block { width: 100%; }
 /* cursor: default as well as pointer-events, so the computed style does not still say clickable. GRE-736. */
 .ds-btn:disabled, .ds-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; cursor: default; }
 .ds-btn[data-loading] { color: transparent; position: relative; }
