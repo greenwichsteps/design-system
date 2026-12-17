@@ -97,10 +97,12 @@
   --ds-font-mono: ui-monospace, monospace;
   --ds-font-compressed: system-ui, sans-serif;
   /* GRE-736. A marketing section's rhythm: the padding above and below it, the same on a phone,
-     and the gap between its heading block and its content. .ds-section does not read these yet. */
-  --ds-section-pad: var(--ds-space-12);
-  --ds-section-pad-sm: var(--ds-space-9);
-  --ds-section-head-gap: var(--ds-space-9);
+     and the gap between its heading block and its content. .ds-section does not read these yet.
+     In rem, not the px spacing scale: a reader who raises the browser's default font size gets
+     room that grows with the text (80px and 56px at the default 16px). */
+  --ds-section-pad: 5rem;
+  --ds-section-pad-sm: 3.5rem;
+  --ds-section-head-gap: 3.5rem;
   /* code block: theme-aware so it doesn't go dark-on-dark under [data-theme="dark"] */
   --ds-code-bg: var(--ds-ink);
   --ds-code-fg: var(--ds-on-ink);

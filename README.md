@@ -6,7 +6,7 @@ A shared, themeable, CSS-first design system for the Greenwich Steps family of p
 
 Every new token equals the value the sites wrote by hand, so this release changes nothing on screen.
 
-- **Spacing:** `--ds-space-9` (56px) and `--ds-space-12` (80px). Three names for a marketing section's rhythm read them: `--ds-section-pad` (80px), `--ds-section-pad-sm` (56px, for phones) and `--ds-section-head-gap` (56px, between the heading block and the content). `.ds-section` does not use them yet.
+- **Spacing:** `--ds-space-9` (56px) and `--ds-space-12` (80px). Three names for a marketing section's rhythm read them: `--ds-section-pad` (5rem), `--ds-section-pad-sm` (3.5rem, for phones) and `--ds-section-head-gap` (3.5rem, between the heading block and the content). They are in rem so they grow with a reader's default font size. `.ds-section` does not use them yet.
 - **Sizes:** `--ds-tap-min` (44px), now behind every 44px phone target in the kit, and `--ds-control-h`, the height of a field: `calc(1lh + 2 * var(--ds-space-3) + 2px)`, 50px at 16px. `1lh` resolves where the token is used, so it follows that element's font size.
 - **Type:** `--ds-text-title` (1.5rem, the app page title), `--ds-text-section` (3rem) and `--ds-text-section-sm` (2.25rem) for a marketing section title, `--ds-text-lede-sm` (1.0625rem) for the intro under it on a phone, and `--ds-text-hero`, `clamp(2.25rem, 5.5vw, 4rem)`.
 - **Measures:** `--ds-measure-intro` (40rem), `--ds-measure-lede` (52ch), `--ds-measure-prose` (68ch, now behind `.ds-prose`) and `--ds-measure-column` (480px, now behind `dialog.ds-modal`). A `ch` measure counts the characters of the element that uses it.

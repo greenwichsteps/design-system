@@ -52,9 +52,9 @@ describe("v0.14.0 tokens", () => {
     ["--ds-measure-lede", "52ch"],
     ["--ds-measure-prose", "68ch"],
     ["--ds-measure-column", "480px"],
-    ["--ds-section-pad", "var(--ds-space-12)"],
-    ["--ds-section-pad-sm", "var(--ds-space-9)"],
-    ["--ds-section-head-gap", "var(--ds-space-9)"],
+    ["--ds-section-pad", "5rem"],
+    ["--ds-section-pad-sm", "3.5rem"],
+    ["--ds-section-head-gap", "3.5rem"],
   ])("%s is %s", (name, value) => {
     expect(tokens[name]).toBe(value);
   });
