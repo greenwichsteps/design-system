@@ -32,6 +32,18 @@
   /* GRE-386. The focus outline: a solid colour, 3:1 on every surface. */
   --ds-focus-color: var(--ds-accent-solid);
   --ds-logo: none;
+  /* GRE-736. Typefaces are set by the theme. These fallbacks name no brand face, so an un-themed
+     page draws in the system's fonts rather than a face it has not loaded. */
+  --ds-font-display: Georgia, serif;
+  --ds-font-serif-text: Georgia, serif;
+  --ds-font-sans: system-ui, sans-serif;
+  --ds-font-mono: ui-monospace, monospace;
+  --ds-font-compressed: system-ui, sans-serif;
+  /* GRE-736. A marketing section's rhythm: the padding above and below it, the same on a phone,
+     and the gap between its heading block and its content. .ds-section does not read these yet. */
+  --ds-section-pad: var(--ds-space-12);
+  --ds-section-pad-sm: var(--ds-space-9);
+  --ds-section-head-gap: var(--ds-space-9);
   /* code block: theme-aware so it doesn't go dark-on-dark under [data-theme="dark"] */
   --ds-code-bg: var(--ds-ink);
   --ds-code-fg: var(--ds-on-ink);

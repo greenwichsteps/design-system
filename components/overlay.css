@@ -1,6 +1,6 @@
 /* GRE-736. margin: auto puts back the browser's own centring of a modal <dialog>, which reset.css's
    * { margin: 0 } takes away: without it the dialog opens in the window's top-left corner. */
-dialog.ds-modal { margin: auto; border: 0; border-radius: var(--ds-radius-lg); padding: var(--ds-space-6); max-width: 480px; width: calc(100% - var(--ds-space-8)); background: var(--ds-surface); color: var(--ds-text); box-shadow: var(--ds-shadow-pop); }
+dialog.ds-modal { margin: auto; border: 0; border-radius: var(--ds-radius-lg); padding: var(--ds-space-6); max-width: var(--ds-measure-column); width: calc(100% - var(--ds-space-8)); background: var(--ds-surface); color: var(--ds-text); box-shadow: var(--ds-shadow-pop); }
 dialog.ds-modal::backdrop { background: var(--ds-scrim); }
 .ds-modal > * + * { margin-top: var(--ds-space-4); }
 .ds-menu { position: relative; display: inline-block; }

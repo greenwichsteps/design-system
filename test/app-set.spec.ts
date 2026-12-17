@@ -229,7 +229,7 @@ describe("app set: shell and side nav", () => {
 
   it("styles side nav items", () => {
     const d = flat(".ds-sidenav__item");
-    expect(d["font-size"]).toBe("14px");
+    expect(d["font-size"]).toBe("var(--ds-text-sm)");
     expect(d["font-weight"]).toBe("500");
     expect(d["padding"]).toBe("var(--ds-space-2) var(--ds-space-3)");
     expect(d["border-radius"]).toBe("var(--ds-radius-sm)");
@@ -282,7 +282,7 @@ describe("app set: page header and list", () => {
   it("sets the title in the sans face, not the display face", () => {
     const d = flat(".ds-pagehead__title");
     expect(d["font-family"]).toBe("var(--ds-font-sans)");
-    expect(d["font-size"]).toBe("1.5rem");
+    expect(d["font-size"]).toBe("var(--ds-text-title)");
     // The brief said 600, but the sans family ships 400/500/700 and font-weight.spec.ts
     // refuses a weight with no face. 600 would render as the 700 face anyway.
     expect(d["font-weight"]).toBe("700");
@@ -498,7 +498,7 @@ describe("app set: browser defaults the kit resets (GRE-642)", () => {
     it("the toggle is hidden on a wide screen and a 44px button on a phone", () => {
       // Two classes: a toggle that is also a .ds-btn has that class's display, later in ui.css.
       expect(flat(".ds-app__bar > .ds-app__menu-toggle")).toMatchObject({ display: "none" });
-      expect(narrow(".ds-app__bar > .ds-app__menu-toggle")).toMatchObject({ display: "inline-flex", "min-height": "44px" });
+      expect(narrow(".ds-app__bar > .ds-app__menu-toggle")).toMatchObject({ display: "inline-flex", "min-height": "var(--ds-tap-min)" });
       expect(css.indexOf(".ds-btn {"), "control: .ds-btn comes before the app set").toBeGreaterThan(-1);
     });
 
@@ -510,7 +510,7 @@ describe("app set: browser defaults the kit resets (GRE-642)", () => {
 
     it("in the open menu the items are a list of 44px rows, and the foot a column", () => {
       expect(narrow(".ds-app__menu .ds-sidenav")).toMatchObject({ "flex-direction": "column" });
-      expect(narrow(".ds-app__menu .ds-sidenav__item")).toMatchObject({ width: "100%", "min-height": "44px" });
+      expect(narrow(".ds-app__menu .ds-sidenav__item")).toMatchObject({ width: "100%", "min-height": "var(--ds-tap-min)" });
       expect(narrow(".ds-app__menu .ds-app__sidebar-foot")).toMatchObject({ "flex-direction": "column" });
     });
 

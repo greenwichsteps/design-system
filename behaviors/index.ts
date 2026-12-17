@@ -6,7 +6,8 @@ import { initMenu } from "./menu.js";
 import { initTabs } from "./tabs.js";
 import { initModal } from "./modal.js";
 import { toast, initToast } from "./toast.js";
-export { initClipboard, initTheme, initNav, initStickyHeader, initMenu, initTabs, initModal, toast, initToast };
+import { breakpoints } from "./breakpoints.js";
+export { initClipboard, initTheme, initNav, initStickyHeader, initMenu, initTabs, initModal, toast, initToast, breakpoints };
 export function initAll(root: ParentNode = document): void {
   initClipboard(root); initTheme(root); initNav(root); initStickyHeader(root); initMenu(root); initTabs(root); initModal(root); initToast(root);
 }

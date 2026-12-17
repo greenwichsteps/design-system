@@ -19,6 +19,14 @@
      81px to put its glyphs at the same size as Farnsworth's 32px. */
   --ds-brand-nav-h: 26px;
   --ds-brand-foot-h: 81px;
+  /* GRE-736. The short mark in an app sidebar, a step down from the nav's 26px. */
+  --ds-brand-side-h: 22px;
+  /* GRE-736. The typefaces are the brand's, so they are set here, not in the shared tokens. */
+  --ds-font-display: 'Canela', Georgia, serif;
+  --ds-font-serif-text: 'Canela Text', Georgia, serif;
+  --ds-font-sans: 'GT America', system-ui, sans-serif;
+  --ds-font-mono: 'GT America Mono', ui-monospace, monospace;
+  --ds-font-compressed: 'GT America Compressed', 'GT America', sans-serif;
 }
 
 /* GRE-227. In dark the bright pink is the right text colour (6.01:1 on ink). The nested selector

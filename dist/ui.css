@@ -97,7 +97,7 @@ a { color: inherit; }
   text-align: left;
   cursor: pointer;
   appearance: none;
-  font-size: 14px;
+  font-size: var(--ds-text-sm);
   font-weight: 500;
   color: var(--ds-text-muted);
   text-decoration: none;
@@ -184,7 +184,7 @@ a { color: inherit; }
     z-index: 20;
     padding-block: var(--ds-space-2);
   }
-  .ds-app__bar > .ds-app__menu-toggle { display: inline-flex; min-height: 44px; }
+  .ds-app__bar > .ds-app__menu-toggle { display: inline-flex; min-height: var(--ds-tap-min); }
   .ds-app__menu {
     display: none;
     position: absolute;
@@ -200,7 +200,7 @@ a { color: inherit; }
   .ds-app__sidebar.is-open > .ds-app__menu { display: flex; }
   /* In the open menu the items are a list again, one per line, as on a wide screen. */
   .ds-app__menu .ds-sidenav { flex-direction: column; }
-  .ds-app__menu .ds-sidenav__item { width: 100%; min-height: 44px; }
+  .ds-app__menu .ds-sidenav__item { width: 100%; min-height: var(--ds-tap-min); }
   .ds-app__menu .ds-app__sidebar-foot { flex-direction: column; align-items: stretch; }
 }
 
@@ -216,7 +216,7 @@ a { color: inherit; }
 }
 .ds-pagehead__title {
   font-family: var(--ds-font-sans);
-  font-size: 1.5rem;
+  font-size: var(--ds-text-title);
   font-weight: 700; /* the sans family ships 400/500/700, so 600 would only round up */
   line-height: 1.2;
 }
@@ -309,8 +309,8 @@ a { color: inherit; }
    button that stands alone (one inside a sentence keeps the sentence's line). Scoped to the app,
    because a marketing nav fits its small buttons to the pixel at 320px. */
 @media (max-width: 720px) {
-  :where(.ds-app, .ds-app-scope) :is(.ds-btn--sm, .ds-sidenav__item) { min-block-size: 44px; }
-  :where(.ds-app, .ds-app-scope) :is(div, li) > .ds-link:where(button):only-child { min-block-size: 44px; display: inline-flex; align-items: center; }
+  :where(.ds-app, .ds-app-scope) :is(.ds-btn--sm, .ds-sidenav__item) { min-block-size: var(--ds-tap-min); }
+  :where(.ds-app, .ds-app-scope) :is(div, li) > .ds-link:where(button):only-child { min-block-size: var(--ds-tap-min); display: inline-flex; align-items: center; }
 }
 /* GRE-736. Under 460px a list inside a settings section pads its rows less, or a row's buttons get
    about 210px at 375px and stack one per line. */
@@ -572,7 +572,7 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
 /* overlay.css */
 /* GRE-736. margin: auto puts back the browser's own centring of a modal <dialog>, which reset.css's
    * { margin: 0 } takes away: without it the dialog opens in the window's top-left corner. */
-dialog.ds-modal { margin: auto; border: 0; border-radius: var(--ds-radius-lg); padding: var(--ds-space-6); max-width: 480px; width: calc(100% - var(--ds-space-8)); background: var(--ds-surface); color: var(--ds-text); box-shadow: var(--ds-shadow-pop); }
+dialog.ds-modal { margin: auto; border: 0; border-radius: var(--ds-radius-lg); padding: var(--ds-space-6); max-width: var(--ds-measure-column); width: calc(100% - var(--ds-space-8)); background: var(--ds-surface); color: var(--ds-text); box-shadow: var(--ds-shadow-pop); }
 dialog.ds-modal::backdrop { background: var(--ds-scrim); }
 .ds-modal > * + * { margin-top: var(--ds-space-4); }
 .ds-menu { position: relative; display: inline-block; }
@@ -613,7 +613,7 @@ dialog.ds-modal::backdrop { background: var(--ds-scrim); }
 .ds-display { font-family: var(--ds-font-display); font-size: var(--ds-text-display); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; }
 .ds-h1 { font-family: var(--ds-font-display); font-size: var(--ds-text-3xl); font-weight: 400; line-height: 1.05; }
 .ds-h2 { font-family: var(--ds-font-display); font-size: var(--ds-text-2xl); font-weight: 400; line-height: 1.1; }
-.ds-prose { max-width: 68ch; }
+.ds-prose { max-width: var(--ds-measure-prose); }
 .ds-prose p { margin-bottom: var(--ds-space-4); }
 .ds-quote { font-family: var(--ds-font-serif-text); font-size: var(--ds-text-xl); font-weight: 400; font-style: italic; border-left: 2px solid var(--ds-accent); padding-left: var(--ds-space-4); }
 /* The one sentence under a heading. No width or alignment of its own: the context decides. */

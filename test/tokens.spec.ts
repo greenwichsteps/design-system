@@ -1,0 +1,114 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { breakpoints } from "../behaviors/index";
+
+// GRE-736, v0.14.0. Values that Burnside and Farnsworth hard-coded, named in the kit. Each token
+// equals what the consumers wrote, so adopting one changes nothing on screen. Read from the built
+// files with comments stripped, one declaration block at a time, so a comment that mentions a token,
+// or the same name in another block (the dark theme, a brand's dark override), cannot satisfy a check.
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
+const read = (p: string) => strip(readFileSync(join(root, p), "utf8"));
+
+// The declarations of the first block whose selector list is exactly `selector`.
+function block(css: string, selector: string): Record<string, string> {
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (m[1].trim().replace(/\s+/g, " ") !== selector) continue;
+    const out: Record<string, string> = {};
+    for (const d of m[2].split(";")) {
+      const k = d.indexOf(":");
+      if (k > 0) out[d.slice(0, k).trim()] = d.slice(k + 1).trim().replace(/\s+/g, " ");
+    }
+    return out;
+  }
+  throw new Error(`no block for ${selector}`);
+}
+
+// dist/tokens.css is primitives then semantics, two :root blocks; later wins, as in a browser.
+function rootTokens(): Record<string, string> {
+  const css = read("dist/tokens.css");
+  const out: Record<string, string> = {};
+  for (const m of css.matchAll(/:root\s*\{([^{}]*)\}/g)) Object.assign(out, block(`:root{${m[1]}}`, ":root"));
+  return out;
+}
+const tokens = rootTokens();
+const burnside = block(read("dist/themes/burnside.css"), ':root, [data-theme-brand="burnside"]');
+const farnsworth = block(read("dist/themes/farnsworth.css"), '[data-theme-brand="farnsworth"]');
+
+describe("v0.14.0 tokens", () => {
+  it.each([
+    ["--ds-space-9", "56px"],
+    ["--ds-space-12", "80px"],
+    ["--ds-tap-min", "44px"],
+    ["--ds-control-h", "calc(1lh + 2 * var(--ds-space-3) + 2px)"],
+    ["--ds-text-title", "1.5rem"],
+    ["--ds-text-section", "3rem"],
+    ["--ds-text-section-sm", "2.25rem"],
+    ["--ds-text-lede-sm", "1.0625rem"],
+    ["--ds-text-hero", "clamp(2.25rem, 5.5vw, 4rem)"],
+    ["--ds-measure-intro", "40rem"],
+    ["--ds-measure-lede", "52ch"],
+    ["--ds-measure-prose", "68ch"],
+    ["--ds-measure-column", "480px"],
+    ["--ds-section-pad", "var(--ds-space-12)"],
+    ["--ds-section-pad-sm", "var(--ds-space-9)"],
+    ["--ds-section-head-gap", "var(--ds-space-9)"],
+  ])("%s is %s", (name, value) => {
+    expect(tokens[name]).toBe(value);
+  });
+
+  it("sets the app sidebar's mark height in the Burnside theme", () => {
+    expect(burnside["--ds-brand-side-h"]).toBe("22px");
+  });
+});
+
+// The faces both brands drew in before the move. A brand that drops one, or the base taking one
+// back, would change every page that brand draws.
+const FACES = {
+  "--ds-font-display": "'Canela', Georgia, serif",
+  "--ds-font-serif-text": "'Canela Text', Georgia, serif",
+  "--ds-font-sans": "'GT America', system-ui, sans-serif",
+  "--ds-font-mono": "'GT America Mono', ui-monospace, monospace",
+  "--ds-font-compressed": "'GT America Compressed', 'GT America', sans-serif",
+};
+
+describe("typefaces belong to the theme", () => {
+  it.each(Object.entries(FACES))("both brands set %s to the same stack as before", (name, value) => {
+    expect(burnside[name]).toBe(value);
+    expect(farnsworth[name]).toBe(value);
+  });
+
+  it.each(Object.keys(FACES))("the base falls back to a system stack for %s, naming no brand face", (name) => {
+    const v = tokens[name];
+    expect(v, `${name} needs a fallback in the base`).toBeDefined();
+    expect(v).not.toMatch(/'/);
+    expect(v).toMatch(/(serif|sans-serif|monospace)$/);
+  });
+});
+
+describe("the kit reads its own tokens", () => {
+  const ui = read("dist/ui.css");
+  it.each([
+    [".ds-sidenav__item", "font-size", "var(--ds-text-sm)"],
+    [".ds-pagehead__title", "font-size", "var(--ds-text-title)"],
+    ["dialog.ds-modal", "max-width", "var(--ds-measure-column)"],
+    [".ds-prose", "max-width", "var(--ds-measure-prose)"],
+  ])("%s %s is %s", (selector, prop, value) => {
+    expect(block(ui, selector)[prop]).toBe(value);
+  });
+  it("draws no 44px tap target from a raw value", () => {
+    expect(ui).not.toMatch(/min-(?:height|block-size):\s*44px/);
+    expect(ui.match(/min-(?:height|block-size):\s*var\(--ds-tap-min\)/g)?.length).toBe(4);
+  });
+});
+
+describe("breakpoints", () => {
+  it("export the widths the CSS breaks at", () => {
+    expect(breakpoints).toEqual({ narrow: 460, phone: 720, wide: 1000 });
+    const ui = read("dist/ui.css");
+    expect(ui).toContain("@media (max-width: 460px)");
+    expect(ui).toContain("@media (max-width: 720px)");
+  });
+});

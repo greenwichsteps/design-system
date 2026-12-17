@@ -18,6 +18,12 @@
   /* One line, 5462x737. Nav and footer differ because the footer has room. */
   --ds-brand-nav-h: 26px;
   --ds-brand-foot-h: 32px;
+  /* GRE-736. The typefaces are the brand's, so they are set here, not in the shared tokens. */
+  --ds-font-display: 'Canela', Georgia, serif;
+  --ds-font-serif-text: 'Canela Text', Georgia, serif;
+  --ds-font-sans: 'GT America', system-ui, sans-serif;
+  --ds-font-mono: 'GT America Mono', ui-monospace, monospace;
+  --ds-font-compressed: 'GT America Compressed', 'GT America', sans-serif;
 }
 
 /* The accent must differ by theme. #3B3BD9 measures 6.67:1 on --ds-paper and
