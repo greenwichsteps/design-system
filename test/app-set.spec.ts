@@ -413,7 +413,10 @@ describe("app set: settings sections and message", () => {
 // element. reset.css already zeroes margins, so those three rules are the only place a
 // block margin belongs, plus the one rule whose job is to cancel the gap: an empty live
 // region. An inline-axis margin cannot touch the stack's block-start gap.
-const STACK_MARGIN_RULES = [".ds-stack > * + *", ".ds-stack--tight > * + *", ".ds-stack--loose > * + *", '.ds-stack > [role="status"]:empty'];
+const STACK_MARGIN_RULES = [".ds-stack > * + *", ".ds-stack--tight > * + *", ".ds-stack--loose > * + *", '.ds-stack > [role="status"]:empty',
+  // GRE-736, v0.17.0. The sign-in column's title-group rhythm: it replaces the stack's gap between the
+  // title, its intro and the card, at two and three classes, so it outranks the stack rather than tying it.
+  ".ds-auth__box > .ds-h1", ".ds-auth__box > .ds-h1:has(+ .ds-lede)", ".ds-auth__box > .ds-lede + .ds-card"];
 const BLOCK_MARGIN = /^margin(-top|-bottom|-block|-block-start|-block-end)?$/;
 describe("app set: margins belong to the stack", () => {
   it("declares no block margin outside the stack rules, flat or in a media query", () => {
