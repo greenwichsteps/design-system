@@ -2,6 +2,10 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.18.0: buttons and fields are 44px
+
+One visible change. `.ds-btn`, `.ds-input`, `.ds-textarea` and `.ds-select` take their vertical padding from a new token, `--ds-control-pad-y`, now 9px, so a button and a field are 44px at 16px, down from 50px. 44px is the common height for a site's buttons and fields, and still a finger's 44px. `--ds-control-h` is computed from the same token, so anything sized by it (`.ds-color`) shrinks with them. `.ds-btn--sm` keeps its 32px. A consumer that pinned its own control heights (Farnsworth's site pinned 48px) should drop those rules and let the kit set the height.
+
 ## v0.17.2: a button's label lifts 1px
 
 One visible change. `.ds-btn` lifts its label 1px above the line box's middle, down from 2px, which read high: on Farnsworth's site the capitals sat 1.7px above the button's middle. It takes 1px from the top padding and gives it to the bottom, so the button's height does not change (50px at 16px). `.ds-btn--sm` already lifted 1px and is unchanged. A consumer that set its own button padding to undo or match the old 2px lift should check its buttons again.
