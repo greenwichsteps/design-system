@@ -1,3 +1,6 @@
 .ds-hero { padding: var(--ds-space-8) 0; text-align: center; }
-.ds-hero__lede { color: var(--ds-text-muted); max-width: 46ch; margin: var(--ds-space-4) auto 0; }
+/* GRE-736. A hero headline steps down with the viewport and balances its lines, so a centred
+   headline never spans an uncomfortable measure on a wide screen. .ds-display alone stays 5rem. */
+.ds-hero .ds-display { font-size: var(--ds-text-hero); text-wrap: balance; }
+.ds-hero__lede { color: var(--ds-text-muted); max-width: var(--ds-measure-lede); margin: var(--ds-space-4) auto 0; }
 .ds-hero__actions { display: flex; gap: var(--ds-space-3); justify-content: center; flex-wrap: wrap; margin-top: var(--ds-space-5); }

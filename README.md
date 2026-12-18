@@ -2,6 +2,21 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.16.0: site patterns
+
+The marketing-page patterns Burnside's website wrote for itself, with the values it drew.
+
+**Breaking for any page on the old section defaults.** `.ds-section` now pads 5rem above and below (3.5rem under 720px) instead of space-8 (48px), and neighbouring sections no longer draw a hairline between them. A consumer that kept the old rhythm should set its own `padding-block` and `border-top` on `.ds-section`. Farnsworth pins v0.9.1 and is unaffected until it re-pins.
+
+- **Section head.** `.ds-section__head` centres a section's heading block and leaves `--ds-section-head-gap` under it. Inside it, `.ds-section__title` is the section size (3rem, 2.25rem on a phone) and `.ds-section__intro` is a `.ds-lede` capped at the intro measure (17px on a phone). A title on its own, outside a head, keeps its space-5 margin.
+- **`.ds-bands`**, on a container of sections, alternates the page and surface colours by position. A `.ds-card` on a surface band takes the page colour.
+- **Hero.** A `.ds-display` in a `.ds-hero` steps down with the viewport (`--ds-text-hero`) and balances its lines. `.ds-hero__lede` is capped at `--ds-measure-lede` (52ch, was 46ch).
+- **`.ds-faq`**, a list of `<details>` capped at the intro measure and centred, with a rule under each question and the answer muted.
+- **Nav.** `.ds-nav__link` drops the underline and goes to the text colour on hover. Nav links and `.ds-nav__brand` get about 44px of hit area with no layout change. `.ds-nav__links--end` pushes the links beside what follows them, and `.ds-nav--inline` keeps them in the bar on a phone instead of behind a menu button.
+- **Cards.** A bare `<h3>` in a `.ds-card` sits space-2 above the copy. `.ds-card--column` lays a card out as a column whose body grows, so the buttons that end a row of cards line up.
+- **Prose.** Headings in `.ds-prose` take the same space-4 under them as its paragraphs.
+- **Footer.** `.ds-footer` pads space-5 at the bottom (was space-8). Under 1000px `.ds-footer__id` takes a row of its own.
+
 ## v0.15.0: layout primitives
 
 Classes that Burnside's website, dashboard and Hosted each wrote for themselves. Each one has the values those pages used, so moving a page onto them changes nothing on screen.

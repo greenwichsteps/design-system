@@ -1,5 +1,36 @@
-.ds-section { padding-block: var(--ds-space-8); }
+/* GRE-736. A marketing page's sections: 5rem above and below, 3.5rem on a phone, and space rather
+   than a rule between them. Before v0.16.0 a section padded space-8 and drew a hairline between
+   neighbours; both sites that use the kit overrode both. The tokens are rem so the room grows with
+   a reader's default font size. */
+.ds-section { padding-block: var(--ds-section-pad); }
+@media (max-width: 720px) { .ds-section { padding-block: var(--ds-section-pad-sm); } }
+/* A title on its own, as in a closing call to action, keeps its space-5 under it. */
 .ds-section__title { margin-bottom: var(--ds-space-5); }
-/* Adjacent-sibling so the first section draws no rule under the hero and the
-   last draws none above the footer, which already has its own border-top. */
-.ds-section + .ds-section { border-top: 1px solid var(--ds-border); }
+
+/* A section's heading block: the title and an optional one-line intro, centred over the content.
+   The title and intro rules are scoped to the head, (0,2,0), so they beat .ds-h2 and .ds-lede,
+   which sort later in this file's bundle. */
+.ds-section__head { text-align: center; margin-bottom: var(--ds-section-head-gap); }
+.ds-section__head .ds-section__title { font-size: var(--ds-text-section); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 1rem; }
+.ds-section__head .ds-section__title:last-child { margin-bottom: 0; }
+.ds-section__head .ds-section__intro { max-width: var(--ds-measure-intro); margin-inline: auto; margin-top: 0; }
+@media (max-width: 720px) {
+  .ds-section__head .ds-section__title { font-size: var(--ds-text-section-sm); }
+  .ds-section__head .ds-section__intro { font-size: var(--ds-text-lede-sm); }
+}
+
+/* GRE-736. Bands: on a container of sections (usually <main>), the sections alternate the page
+   colour and the surface colour by position, so adding or moving a section cannot leave two of
+   one colour side by side. Heroes count as sections, so a page runs page, surface, page... to the
+   end. A card on a surface band takes the page colour, or it would vanish into the band. */
+.ds-bands > .ds-section { background: var(--ds-bg); }
+.ds-bands > section:nth-of-type(even) { background: var(--ds-surface); }
+.ds-bands > section:nth-of-type(even) .ds-card { background: var(--ds-bg); }
+
+/* GRE-736. Questions and answers as native <details>: keyboard and screen reader behaviour for
+   free. The list is capped at the intro measure and centred, so each divider ends where the text
+   does. The marker sits inside, so the questions start at the list's edge. */
+.ds-faq { max-width: var(--ds-measure-intro); margin-inline: auto; }
+.ds-faq details { border-bottom: 1px solid var(--ds-border); }
+.ds-faq summary { cursor: pointer; padding: var(--ds-space-4) 0; font-weight: 500; list-style-position: inside; }
+.ds-faq details p { padding-bottom: var(--ds-space-4); color: var(--ds-text-muted); }

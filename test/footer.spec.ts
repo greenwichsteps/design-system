@@ -22,8 +22,11 @@ describe(".ds-footer shell", () => {
     expect(footer()).not.toMatch(/grid-template-columns:[^}]*\d+\.?\d*fr\s+[^}]*\d+\.?\d*fr/);
   });
 
-  it("stacks without a media query", () => {
-    expect(footer()).not.toContain("@media");
+  it("stacks the columns without a media query", () => {
+    // auto-fit does the stacking. The one query, since v0.16.0, gives the identity block its own row.
+    const queries = footer().replace(/\/\*[\s\S]*?\*\//g, "").match(/@media[^{]*\{[^{}]*\{[^}]*\}\s*\}/g) ?? [];
+    expect(queries).toHaveLength(1);
+    expect(queries[0]).toMatch(/^@media \(max-width: 999px\) \{ \.ds-footer__id \{ grid-column: 1 \/ -1; \} \}$/);
   });
 
   it("sizes the footer brand from the token", () => {

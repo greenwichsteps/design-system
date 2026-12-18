@@ -354,7 +354,7 @@ a { color: inherit; }
 .ds-btn--ghost:hover { background: var(--ds-hover); }
 .ds-btn--danger { background: var(--ds-danger); color: var(--ds-on-danger); }
 /* GRE-736. A button as wide as its container: one choice per row in a sign-in card. */
-.ds-btn--block { width: auto; }
+.ds-btn--block { width: 100%; }
 /* cursor: default as well as pointer-events, so the computed style does not still say clickable. GRE-736. */
 .ds-btn:disabled, .ds-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; cursor: default; }
 .ds-btn[data-loading] { color: transparent; position: relative; }
@@ -378,6 +378,15 @@ a { color: inherit; }
 .ds-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); padding: var(--ds-space-5); }
 .ds-card--pop { box-shadow: var(--ds-shadow-pop); border-color: transparent; }
 .ds-card__title { font-size: var(--ds-text-lg); font-weight: 500; margin-bottom: var(--ds-space-2); }
+/* GRE-736. A bare <h3> in a card sits space-2 above the copy, the margin .ds-card__title uses,
+   without taking that title's type. */
+.ds-card > h3 { margin-bottom: var(--ds-space-2); }
+/* GRE-736. --column lays a card out as a column with a space-2 gap. The second-to-last child grows,
+   so a button that ends each card in a row lines up across the row, and every card keeps the same
+   clearance above its button however tall the row gets. */
+.ds-card--column { display: flex; flex-direction: column; gap: var(--ds-space-2); }
+.ds-card--column > :nth-last-child(2) { flex: 1 1 auto; }
+.ds-card--column > .ds-btn { margin-top: var(--ds-space-2); align-self: flex-start; }
 
 
 /* code.css */
@@ -411,6 +420,9 @@ a { color: inherit; }
 /* The identity block width is a per-consumer design decision: consumers who want
    a wider block can add grid-column: span or a custom grid-template-columns. */
 .ds-footer__id { max-width: 26ch; }
+/* GRE-736. Under 1000px the identity block takes a row of its own, so a wide wordmark is never
+   squeezed into a track sized for a column of links. */
+@media (max-width: 999px) { .ds-footer__id { grid-column: 1 / -1; } }
 .ds-footer__id img { display: block; height: var(--ds-brand-foot-h, 32px); width: auto; }
 /* The kit resets every margin, so without this the lede sits flush on the mark. */
 .ds-footer__id p { margin-top: var(--ds-space-4); font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
@@ -518,7 +530,10 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
 
 /* hero.css */
 .ds-hero { padding: var(--ds-space-8) 0; text-align: center; }
-.ds-hero__lede { color: var(--ds-text-muted); max-width: 46ch; margin: var(--ds-space-4) auto 0; }
+/* GRE-736. A hero headline steps down with the viewport and balances its lines, so a centred
+   headline never spans an uncomfortable measure on a wide screen. .ds-display alone stays 5rem. */
+.ds-hero .ds-display { font-size: var(--ds-text-hero); text-wrap: balance; }
+.ds-hero__lede { color: var(--ds-text-muted); max-width: var(--ds-measure-lede); margin: var(--ds-space-4) auto 0; }
 .ds-hero__actions { display: flex; gap: var(--ds-space-3); justify-content: center; flex-wrap: wrap; margin-top: var(--ds-space-5); }
 
 
@@ -538,7 +553,20 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
 .ds-nav__brand img { display: block; height: var(--ds-brand-nav-h, 26px); width: auto; }
 .ds-nav__spacer { flex: 1; }
 .ds-nav__links { display: flex; gap: var(--ds-space-5); font-size: var(--ds-text-sm); }
+/* GRE-736. Links in a nav carry no underline: .ds-link's underline is right in prose and wrong in
+   a row of navigation. Hover goes to the text colour. */
+.ds-nav__link { text-decoration: none; }
+.ds-nav__link:hover { text-decoration: none; color: var(--ds-text); }
+/* GRE-736. A nav link is about 21px tall and the brand about 26px. Padding grows each hit area to
+   about 44px (0.7rem each way on a 21px line), and the equal negative margin keeps the row exactly
+   where it was. */
+.ds-nav__link, .ds-nav__brand { padding-block: 0.7rem; margin-block: -0.7rem; }
+/* GRE-736. --end pushes the links to the right, beside whatever follows them (a Sign in button). */
+.ds-nav__links--end { margin-inline-start: auto; }
 @media (max-width: 720px) { .ds-nav__links { display: none; } .ds-nav__links.is-open { display: flex; position: absolute; inset: 100% 0 auto; flex-direction: column; background: var(--ds-surface); padding: var(--ds-space-5); } }
+/* GRE-736. --inline keeps a short nav's links in the bar on a phone, with a tighter gap, instead of
+   hiding them behind a menu button. */
+@media (max-width: 720px) { .ds-nav--inline { gap: var(--ds-space-3); } .ds-nav--inline .ds-nav__links { display: flex; gap: var(--ds-space-3); } }
 /* A nav shows its links or its toggle, never both, so this reveals at exactly the
    breakpoint above that hides them. Promoted from two consumers that declared it
    identically. flex-shrink comes with it: the toggle is the only shrinkable child
@@ -554,7 +582,8 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
    query because they are inert while the element is display: none. */
 [data-ds-nav-toggle] { display: none; flex-shrink: 0; align-items: center; justify-content: center; }
 @media (max-width: 720px) { [data-ds-nav-toggle] { display: inline-flex; } }
-.ds-footer { border-top: 1px solid var(--ds-border); padding: var(--ds-space-8) 0; color: var(--ds-text-muted); }
+/* GRE-736. space-5 at the bottom, under the base row's own rule, rather than space-8. */
+.ds-footer { border-top: 1px solid var(--ds-border); padding: var(--ds-space-8) 0 var(--ds-space-5); color: var(--ds-text-muted); }
 /* GRE-736. minmax(0, 1fr) and min-width: 0 let the main column shrink below its content's width, so
    a long command wraps inside its box on a phone instead of widening the page. */
 .ds-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
@@ -633,11 +662,42 @@ dialog.ds-modal::backdrop { background: var(--ds-scrim); }
 
 
 /* section.css */
-.ds-section { padding-block: var(--ds-space-8); }
+/* GRE-736. A marketing page's sections: 5rem above and below, 3.5rem on a phone, and space rather
+   than a rule between them. Before v0.16.0 a section padded space-8 and drew a hairline between
+   neighbours; both sites that use the kit overrode both. The tokens are rem so the room grows with
+   a reader's default font size. */
+.ds-section { padding-block: var(--ds-section-pad); }
+@media (max-width: 720px) { .ds-section { padding-block: var(--ds-section-pad-sm); } }
+/* A title on its own, as in a closing call to action, keeps its space-5 under it. */
 .ds-section__title { margin-bottom: var(--ds-space-5); }
-/* Adjacent-sibling so the first section draws no rule under the hero and the
-   last draws none above the footer, which already has its own border-top. */
-.ds-section + .ds-section { border-top: 1px solid var(--ds-border); }
+
+/* A section's heading block: the title and an optional one-line intro, centred over the content.
+   The title and intro rules are scoped to the head, (0,2,0), so they beat .ds-h2 and .ds-lede,
+   which sort later in this file's bundle. */
+.ds-section__head { text-align: center; margin-bottom: var(--ds-section-head-gap); }
+.ds-section__head .ds-section__title { font-size: var(--ds-text-section); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 1rem; }
+.ds-section__head .ds-section__title:last-child { margin-bottom: 0; }
+.ds-section__head .ds-section__intro { max-width: var(--ds-measure-intro); margin-inline: auto; margin-top: 0; }
+@media (max-width: 720px) {
+  .ds-section__head .ds-section__title { font-size: var(--ds-text-section-sm); }
+  .ds-section__head .ds-section__intro { font-size: var(--ds-text-lede-sm); }
+}
+
+/* GRE-736. Bands: on a container of sections (usually <main>), the sections alternate the page
+   colour and the surface colour by position, so adding or moving a section cannot leave two of
+   one colour side by side. Heroes count as sections, so a page runs page, surface, page... to the
+   end. A card on a surface band takes the page colour, or it would vanish into the band. */
+.ds-bands > .ds-section { background: var(--ds-bg); }
+.ds-bands > section:nth-of-type(even) { background: var(--ds-surface); }
+.ds-bands > section:nth-of-type(even) .ds-card { background: var(--ds-bg); }
+
+/* GRE-736. Questions and answers as native <details>: keyboard and screen reader behaviour for
+   free. The list is capped at the intro measure and centred, so each divider ends where the text
+   does. The marker sits inside, so the questions start at the list's edge. */
+.ds-faq { max-width: var(--ds-measure-intro); margin-inline: auto; }
+.ds-faq details { border-bottom: 1px solid var(--ds-border); }
+.ds-faq summary { cursor: pointer; padding: var(--ds-space-4) 0; font-weight: 500; list-style-position: inside; }
+.ds-faq details p { padding-bottom: var(--ds-space-4); color: var(--ds-text-muted); }
 
 
 /* table.css */
@@ -653,6 +713,8 @@ dialog.ds-modal::backdrop { background: var(--ds-scrim); }
 .ds-h2 { font-family: var(--ds-font-display); font-size: var(--ds-text-2xl); font-weight: 400; line-height: 1.1; }
 .ds-prose { max-width: var(--ds-measure-prose); }
 .ds-prose p { margin-bottom: var(--ds-space-4); }
+/* GRE-736. Headings in prose take the same space-4 under them as its paragraphs. */
+.ds-prose :is(h1, h2, h3) { margin-bottom: var(--ds-space-4); }
 .ds-quote { font-family: var(--ds-font-serif-text); font-size: var(--ds-text-xl); font-weight: 400; font-style: italic; border-left: 2px solid var(--ds-accent); padding-left: var(--ds-space-4); }
 /* The one sentence under a heading. No width or alignment of its own: the context decides. */
 .ds-lede { font-size: var(--ds-text-lg); color: var(--ds-text-muted); line-height: 1.4; margin-top: var(--ds-space-3); }

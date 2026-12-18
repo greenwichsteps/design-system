@@ -13,7 +13,20 @@
 .ds-nav__brand img { display: block; height: var(--ds-brand-nav-h, 26px); width: auto; }
 .ds-nav__spacer { flex: 1; }
 .ds-nav__links { display: flex; gap: var(--ds-space-5); font-size: var(--ds-text-sm); }
+/* GRE-736. Links in a nav carry no underline: .ds-link's underline is right in prose and wrong in
+   a row of navigation. Hover goes to the text colour. */
+.ds-nav__link { text-decoration: none; }
+.ds-nav__link:hover { text-decoration: none; color: var(--ds-text); }
+/* GRE-736. A nav link is about 21px tall and the brand about 26px. Padding grows each hit area to
+   about 44px (0.7rem each way on a 21px line), and the equal negative margin keeps the row exactly
+   where it was. */
+.ds-nav__link, .ds-nav__brand { padding-block: 0.7rem; margin-block: -0.7rem; }
+/* GRE-736. --end pushes the links to the right, beside whatever follows them (a Sign in button). */
+.ds-nav__links--end { margin-inline-start: auto; }
 @media (max-width: 720px) { .ds-nav__links { display: none; } .ds-nav__links.is-open { display: flex; position: absolute; inset: 100% 0 auto; flex-direction: column; background: var(--ds-surface); padding: var(--ds-space-5); } }
+/* GRE-736. --inline keeps a short nav's links in the bar on a phone, with a tighter gap, instead of
+   hiding them behind a menu button. */
+@media (max-width: 720px) { .ds-nav--inline { gap: var(--ds-space-3); } .ds-nav--inline .ds-nav__links { display: flex; gap: var(--ds-space-3); } }
 /* A nav shows its links or its toggle, never both, so this reveals at exactly the
    breakpoint above that hides them. Promoted from two consumers that declared it
    identically. flex-shrink comes with it: the toggle is the only shrinkable child
@@ -29,7 +42,8 @@
    query because they are inert while the element is display: none. */
 [data-ds-nav-toggle] { display: none; flex-shrink: 0; align-items: center; justify-content: center; }
 @media (max-width: 720px) { [data-ds-nav-toggle] { display: inline-flex; } }
-.ds-footer { border-top: 1px solid var(--ds-border); padding: var(--ds-space-8) 0; color: var(--ds-text-muted); }
+/* GRE-736. space-5 at the bottom, under the base row's own rule, rather than space-8. */
+.ds-footer { border-top: 1px solid var(--ds-border); padding: var(--ds-space-8) 0 var(--ds-space-5); color: var(--ds-text-muted); }
 /* GRE-736. minmax(0, 1fr) and min-width: 0 let the main column shrink below its content's width, so
    a long command wraps inside its box on a phone instead of widening the page. */
 .ds-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }

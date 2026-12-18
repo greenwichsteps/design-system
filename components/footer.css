@@ -9,6 +9,9 @@
 /* The identity block width is a per-consumer design decision: consumers who want
    a wider block can add grid-column: span or a custom grid-template-columns. */
 .ds-footer__id { max-width: 26ch; }
+/* GRE-736. Under 1000px the identity block takes a row of its own, so a wide wordmark is never
+   squeezed into a track sized for a column of links. */
+@media (max-width: 999px) { .ds-footer__id { grid-column: 1 / -1; } }
 .ds-footer__id img { display: block; height: var(--ds-brand-foot-h, 32px); width: auto; }
 /* The kit resets every margin, so without this the lede sits flush on the mark. */
 .ds-footer__id p { margin-top: var(--ds-space-4); font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
