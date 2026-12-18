@@ -20,3 +20,12 @@ a { color: inherit; }
    colour) and drops a box-shadow, so the tint ring left High Contrast users with no indicator,
    and at 14% alpha it measured 1.16:1 to 1.19:1 everywhere else. */
 :focus-visible { outline: 3px solid var(--ds-focus-color); outline-offset: 2px; }
+/* GRE-738, GRE-739. Hidden means hidden, on every element. The browser's own [hidden] rule is in the
+   user-agent origin, so any author rule that sets display (a .ds-btn's inline-flex, a close button's
+   grid) beats it at any specificity and the element draws anyway. !important is the one way a base
+   rule can outrank every component's display: an important declaration beats every normal one,
+   whatever its specificity or order. The kit sets display !important nowhere else
+   (test/base-fixes.spec.ts). hidden="until-found" is left out, as the browser leaves it out: that
+   element is found by find-in-page and revealed, so it must keep its box, hidden by
+   content-visibility instead. The value is matched case-insensitively, as the browser does. */
+[hidden]:not([hidden="until-found" i]) { display: none !important; }

@@ -75,7 +75,7 @@ describe("v0.13.0 base fixes", () => {
   });
 
   it("sizes a lede 16px anywhere in the app scope", () => {
-    expect(at(".ds-pagehead .ds-lede, :is(.ds-app, .ds-app-scope) .ds-lede")["font-size"]).toBe("var(--ds-text-base)");
+    expect(at(".ds-pagehead .ds-lede, :is(.ds-app, .ds-app-scope, .ds-auth) .ds-lede")["font-size"]).toBe("var(--ds-text-base)");
   });
 
   it("starts the sidebar foot's notes and buttons at the nav text's edge", () => {
@@ -84,16 +84,47 @@ describe("v0.13.0 base fixes", () => {
   });
 
   it("gives small buttons, side-nav items and a lone link button 44px on a phone, in the app scope only", () => {
-    expect(at(":where(.ds-app, .ds-app-scope) :is(.ds-btn--sm, .ds-sidenav__item)", PHONE)["min-block-size"]).toBe("var(--ds-tap-min)");
-    expect(at(":where(.ds-app, .ds-app-scope) :is(div, li) > .ds-link:where(button):only-child", PHONE)["min-block-size"]).toBe("var(--ds-tap-min)");
+    expect(at(":where(.ds-app, .ds-app-scope, .ds-auth) :is(.ds-btn--sm, .ds-sidenav__item)", PHONE)["min-block-size"]).toBe("var(--ds-tap-min)");
+    expect(at(":where(.ds-app, .ds-app-scope, .ds-auth) :is(div, li) > .ds-link:where(button):only-child", PHONE)["min-block-size"]).toBe("var(--ds-tap-min)");
     // A marketing nav fits its small buttons to the pixel at 320px: nothing outside the app scope
     // may set a minimum height on .ds-btn--sm.
-    const leaks = all.filter((r) => /\.ds-btn--sm/.test(r.selector) && !/\.ds-app/.test(r.selector) && ("min-block-size" in r.decls || "min-height" in r.decls));
+    const leaks = all.filter((r) => /\.ds-btn--sm/.test(r.selector) && !/:where\(\.ds-app, \.ds-app-scope, \.ds-auth\)/.test(r.selector) && ("min-block-size" in r.decls || "min-height" in r.decls));
     expect(leaks.map((r) => `${r.media} ${r.selector}`)).toEqual([]);
   });
 
   it("under 460px puts Copy under the code and pads a settings list's rows less", () => {
     expect(at(".ds-code:has(> .ds-code__copy)", NARROW)["flex-direction"]).toBe("column");
     expect(at(".ds-settings .ds-list__row", NARROW)["padding-inline"]).toBe("var(--ds-space-3)");
+  });
+});
+
+// GRE-738, GRE-739, v0.17.1. The browser's own [hidden] rule is in the user-agent origin, so any author
+// rule that sets display beats it and a hidden element draws anyway (the sign-in's close button, a
+// .ds-btn). The kit's base rule is !important, which a normal declaration cannot beat at any
+// specificity or order; the only thing that can is another important display. jsdom cannot stand in
+// for a browser here: it reports display:none for a hidden .ds-message__close with or without the
+// base rule, so a computed-style check there could never fail.
+describe("v0.17.1 hidden means hidden", () => {
+  const HIDDEN = '[hidden]:not([hidden="until-found" i])';
+
+  it("hides every element marked hidden, outside any query, with an important display:none", () => {
+    expect(all.filter((r) => r.selector === HIDDEN).map((r) => [r.media, r.decls])).toEqual([["", { display: "none !important" }]]);
+  });
+
+  it("sets display !important nowhere else in ui.css, so no component's display can beat hidden", () => {
+    // Read from the raw text, not the parsed rules: those skip any at-rule but @media, and an
+    // important display inside @supports or @layer would beat hidden just the same.
+    const important = [...ui.matchAll(/([^{};]*)\{[^{}]*?\bdisplay\s*:[^;{}]*!\s*important/gi)].map((m) => m[1]!.trim());
+    expect(important).toEqual([HIDDEN]);
+  });
+});
+
+// GRE-739, v0.17.1. The sign-in shell is an app screen: wherever the kit names the app scope, the
+// shell is in it, so its corners, lede and phone tap targets are the dashboard's.
+describe("v0.17.1 the sign-in shell is in the app scope", () => {
+  it("names .ds-auth in every :where()/:is() list that names .ds-app-scope", () => {
+    const lists = [...ui.matchAll(/:(?:where|is)\(([^()]*)\)/g)].map((m) => m[1]!.split(",").map((s) => s.trim())).filter((l) => l.includes(".ds-app-scope"));
+    expect(lists.length, "the token scope, the lede, and the two phone tap rules").toBe(4);
+    for (const l of lists) expect(l).toEqual([".ds-app", ".ds-app-scope", ".ds-auth"]);
   });
 });

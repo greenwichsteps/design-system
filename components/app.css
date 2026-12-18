@@ -22,9 +22,11 @@
 
 /* Application screens use tighter corners than the marketing site. The tokens are
    overridden here so every component inside inherits them with no extra class. The
-   scope is its own class too, so a card outside the grid shell (a sign-in screen) can
-   opt in with .ds-app-scope. :where() keeps the specificity at zero. */
-:where(.ds-app, .ds-app-scope) {
+   scope is its own class too, so a card outside the grid shell can opt in with
+   .ds-app-scope. The sign-in shell (.ds-auth) is an app screen, so it is in the scope
+   wherever .ds-app-scope is, with no opt-in (GRE-739). :where() keeps the specificity
+   at zero. */
+:where(.ds-app, .ds-app-scope, .ds-auth) {
   --ds-radius-md: 8px;
   --ds-radius-lg: 12px;
 }
@@ -198,7 +200,7 @@
    in the app scope, so a screen outside the shell that opts in with .ds-app-scope gets it too. :is(), not
    :where(): app.css sorts before type.css, so at one class the marketing size would win. */
 .ds-pagehead .ds-lede,
-:is(.ds-app, .ds-app-scope) .ds-lede { font-size: var(--ds-text-base); }
+:is(.ds-app, .ds-app-scope, .ds-auth) .ds-lede { font-size: var(--ds-text-base); }
 .ds-pagehead__actions {
   display: flex;
   flex-wrap: wrap;
@@ -283,8 +285,8 @@
    button that stands alone (one inside a sentence keeps the sentence's line). Scoped to the app,
    because a marketing nav fits its small buttons to the pixel at 320px. */
 @media (max-width: 720px) {
-  :where(.ds-app, .ds-app-scope) :is(.ds-btn--sm, .ds-sidenav__item) { min-block-size: var(--ds-tap-min); }
-  :where(.ds-app, .ds-app-scope) :is(div, li) > .ds-link:where(button):only-child { min-block-size: var(--ds-tap-min); display: inline-flex; align-items: center; }
+  :where(.ds-app, .ds-app-scope, .ds-auth) :is(.ds-btn--sm, .ds-sidenav__item) { min-block-size: var(--ds-tap-min); }
+  :where(.ds-app, .ds-app-scope, .ds-auth) :is(div, li) > .ds-link:where(button):only-child { min-block-size: var(--ds-tap-min); display: inline-flex; align-items: center; }
 }
 /* GRE-736. Under 460px a list inside a settings section pads its rows less, or a row's buttons get
    about 210px at 375px and stack one per line. */
