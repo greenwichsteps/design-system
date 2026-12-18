@@ -48,8 +48,15 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
    column in source order. GRE-739: 600 is the kit's `compact` breakpoint. It does not stack at the
    phone breakpoint (720px): between 600px and 720px the app shell is already one column, so the row
    has the page's full width and fits; stacked there, each control ran the card's width and Search
-   sat on a line of its own. */
-.ds-fieldrow { display: grid; grid-template-columns: minmax(0, max-content) minmax(12rem, 1fr) auto; column-gap: var(--ds-space-3); row-gap: var(--ds-space-2); align-items: start; }
+   sat on a line of its own.
+   GRE-740: what the row needs is its own width, not the window's. Just above 720px the app shell's
+   sidebar comes back and the row had about 360px, so the select shrank to 66px and showed no text.
+   The row is its own container (ds-fieldrow), and under 33rem it stacks too: 33rem holds a 12rem
+   field, a button, two gaps and about 14rem for the select, the width a select of short options needs.
+   It cannot set its own columns from that query (a container query styles what is inside the
+   container), so each item spans every column instead, which is one column. Inline-size containment
+   means the row's width cannot come from its content: it fills its container, as a block does. */
+.ds-fieldrow { container: ds-fieldrow / inline-size; display: grid; grid-template-columns: minmax(0, max-content) minmax(12rem, 1fr) auto; column-gap: var(--ds-space-3); row-gap: var(--ds-space-2); align-items: start; }
 .ds-fieldrow > .ds-field { grid-row: span 3; display: grid; grid-template-rows: subgrid; }
 .ds-fieldrow > .ds-btn { grid-row: 2; grid-column: 3; }
 .ds-fieldrow .ds-select { inline-size: 100%; min-inline-size: 0; }
@@ -57,6 +64,10 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
   .ds-fieldrow { grid-template-columns: minmax(0, 1fr); }
   .ds-fieldrow > .ds-field { grid-row: auto; grid-template-rows: none; }
   .ds-fieldrow > .ds-btn { grid-row: auto; grid-column: auto; justify-self: start; }
+}
+@container ds-fieldrow (max-width: 33rem) {
+  .ds-fieldrow > .ds-field { grid-column: 1 / -1; grid-row: auto; grid-template-rows: none; }
+  .ds-fieldrow > .ds-btn { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
 }
 
 /* GRE-736, v0.17.0. An <input type="color"> drawn as a control: the swatch fills a box with the

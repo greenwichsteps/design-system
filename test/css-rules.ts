@@ -20,6 +20,8 @@ export function rules(css: string): Rule[] {
       }
       const body = s.slice(open + 1, j - 1);
       if (head.startsWith("@media")) walk(body, head.replace(/^@media\s*/, "").replace(/\s+/g, " "));
+      // A container query keeps its at-keyword, so it cannot be mistaken for a media query.
+      else if (head.startsWith("@container")) walk(body, head.replace(/\s+/g, " "));
       else if (!head.startsWith("@")) {
         const decls: Record<string, string> = {};
         for (const d of body.split(";")) {

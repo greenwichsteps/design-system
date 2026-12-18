@@ -13,6 +13,7 @@ const ui = strip(readFileSync(join(root, "dist/ui.css"), "utf8"));
 const all = rules(ui);
 // GRE-739, v0.17.1: the field row stacks at the kit's compact breakpoint, 600px.
 const COMPACT = "(max-width: 600px)";
+const ROW_NARROW = "@container ds-fieldrow (max-width: 33rem)";
 
 function at(selector: string, media = ""): Record<string, string> {
   const hits = all.filter((r) => r.selector === selector && r.media === media);
@@ -158,7 +159,7 @@ describe("v0.17.0 inline field", () => {
 describe("v0.17.0 field row", () => {
   it("is three tracks: a field sized to its content, one taking the slack, and the action", () => {
     expect(at(".ds-fieldrow")).toEqual({
-      display: "grid", "grid-template-columns": "minmax(0, max-content) minmax(12rem, 1fr) auto", "column-gap": "var(--ds-space-3)", "row-gap": "var(--ds-space-2)", "align-items": "start",
+      container: "ds-fieldrow / inline-size", display: "grid", "grid-template-columns": "minmax(0, max-content) minmax(12rem, 1fr) auto", "column-gap": "var(--ds-space-3)", "row-gap": "var(--ds-space-2)", "align-items": "start",
     });
   });
 
@@ -172,6 +173,17 @@ describe("v0.17.0 field row", () => {
     expect(at(".ds-fieldrow", COMPACT)).toEqual({ "grid-template-columns": "minmax(0, 1fr)" });
     expect(at(".ds-fieldrow > .ds-field", COMPACT)).toEqual({ "grid-row": "auto", "grid-template-rows": "none" });
     expect(at(".ds-fieldrow > .ds-btn", COMPACT)).toEqual({ "grid-row": "auto", "grid-column": "auto", "justify-self": "start" });
+  });
+
+  // GRE-740. Just above 720px the sidebar is back and the row had about 360px: the select shrank to
+  // 66px and showed no text. The row is its own container and stacks when IT is under 33rem.
+  it("is its own named inline-size container", () => {
+    expect(at(".ds-fieldrow").container).toBe("ds-fieldrow / inline-size");
+  });
+
+  it("stacks every item across all its columns when the row itself is under 33rem", () => {
+    expect(at(".ds-fieldrow > .ds-field", ROW_NARROW)).toEqual({ "grid-column": "1 / -1", "grid-row": "auto", "grid-template-rows": "none" });
+    expect(at(".ds-fieldrow > .ds-btn", ROW_NARROW)).toEqual({ "grid-column": "1 / -1", "grid-row": "auto", "justify-self": "start" });
   });
 });
 

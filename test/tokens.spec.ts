@@ -121,4 +121,18 @@ describe("breakpoints", () => {
     expect(widths.length).toBeGreaterThan(10);
     expect(widths.filter((w) => !allowed.has(w))).toEqual([]);
   });
+
+  // GRE-740, v0.17.1. A container query is not a breakpoint: it reads a component's own width, which
+  // no script can ask matchMedia for, so it has no place in `breakpoints`. Each is named here
+  // instead, by its container and width, so a new one fails until it is added on purpose; and each
+  // queries a named container that a rule in ui.css declares, never the nearest anonymous one.
+  it("names every container query: its container is declared, and its width is listed here", () => {
+    const ui = read("dist/ui.css");
+    const queries = [...ui.matchAll(/@container\s+([^{]*?)\s*\{/g)].map((m) => m[1]!.replace(/\s+/g, " "));
+    expect(queries).toEqual(["ds-fieldrow (max-width: 33rem)"]);
+    for (const q of queries) {
+      const name = q.split(" ")[0]!;
+      expect(ui, `no rule declares the ${name} container`).toMatch(new RegExp(`container\\s*:\\s*${name}\\s*/\\s*inline-size`));
+    }
+  });
 });
