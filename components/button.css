@@ -1,10 +1,11 @@
 .ds-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
-  /* GRE-645: the label sits optically centred, 2px above the line box's middle.
+  /* GRE-645: the label sits optically centred, 1px above the line box's middle (2px until v0.17.2,
+     which read high).
      GRE-736: the same line box, padding and border as .ds-input (line-height 1.5, --ds-space-3, 1px),
      so a button is as tall as the field beside it (50px at 16px) at any font size. The half-leading
-     is equal above and below, so the 2px optical shift still holds. */
-  padding: calc(var(--ds-space-3) - 2px) var(--ds-space-4) calc(var(--ds-space-3) + 2px); border: 1px solid transparent;
+     is equal above and below, so the 1px optical shift still holds. */
+  padding: calc(var(--ds-space-3) - 1px) var(--ds-space-4) calc(var(--ds-space-3) + 1px); border: 1px solid transparent;
   border-radius: var(--ds-radius-md); font-weight: 500; line-height: 1.5; cursor: pointer;
   background: transparent;
   transition: background var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease);

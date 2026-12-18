@@ -64,11 +64,11 @@ describe("chrome scale", () => {
   // GRE-645. A label is mostly lowercase, so its ink sits below the line box's middle: measured in
   // Chromium with GT America Medium, 1.5px low at the base size and 1px low at --sm. The label moves
   // up by taking padding from the top and giving the same to the bottom, so the height is unchanged.
-  // Chromium places glyphs on whole pixels, so the shift is whole pixels: 2px leaves the ink 0.5px
-  // above centre (the eye puts the middle a little high), 1px centres the small size exactly.
-  it("lifts .ds-btn's label 2px, and keeps the button's height", () => {
+  // Chromium places glyphs on whole pixels, so the shift is whole pixels. 2px read high on Farnsworth's site
+  // (founder, 2026-12-18: "lift 1px in the design system overall"), so .ds-btn lifts 1px, as --sm does.
+  it("lifts .ds-btn's label 1px, and keeps the button's height", () => {
     const decls = rule(read("components/button.css"), ".ds-btn");
-    expect(decls).toMatch(/padding:\s*calc\(var\(--ds-space-3\) - 2px\)\s+var\(--ds-space-4\)\s+calc\(var\(--ds-space-3\) \+ 2px\)\s*;/);
+    expect(decls).toMatch(/padding:\s*calc\(var\(--ds-space-3\) - 1px\)\s+var\(--ds-space-4\)\s+calc\(var\(--ds-space-3\) \+ 1px\)\s*;/);
   });
 
   it("lifts .ds-btn--sm's label 1px, and keeps the button's height", () => {

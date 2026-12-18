@@ -2,6 +2,10 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.17.2: a button's label lifts 1px
+
+One visible change. `.ds-btn` lifts its label 1px above the line box's middle, down from 2px, which read high: on Farnsworth's site the capitals sat 1.7px above the button's middle. It takes 1px from the top padding and gives it to the bottom, so the button's height does not change (50px at 16px). `.ds-btn--sm` already lifted 1px and is unchanged. A consumer that set its own button padding to undo or match the old 2px lift should check its buttons again.
+
 ## v0.17.1: hidden means hidden, dashboard corners on sign-in, the field row's breakpoint
 
 Two visible changes, each a fix to v0.17.0's dashboard patterns, and a named breakpoint.
