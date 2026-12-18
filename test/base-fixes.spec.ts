@@ -44,8 +44,8 @@ describe("v0.13.0 base fixes", () => {
   it("makes a button as tall as a field: the same line box, padding total and border", () => {
     const btn = at(".ds-btn");
     expect(btn["line-height"]).toBe("1.5");
-    // The optical shift moves 2px from the top to the bottom; the total is the field's 2 x space-3.
-    expect(btn.padding).toBe("calc(var(--ds-space-3) - 2px) var(--ds-space-4) calc(var(--ds-space-3) + 2px)");
+    // The optical shift moves 1px from the top to the bottom; the total is the field's 2 x space-3.
+    expect(btn.padding).toBe("calc(var(--ds-space-3) - 1px) var(--ds-space-4) calc(var(--ds-space-3) + 1px)");
     expect(btn.border).toBe("1px solid transparent");
     const field = at(".ds-input, .ds-textarea, .ds-select");
     expect(field.padding).toBe("var(--ds-space-3) var(--ds-space-4)");
