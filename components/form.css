@@ -4,7 +4,7 @@
 /* The raw danger tone is 3.2 to 4.3:1 as text; mixed 60/40 into the text colour it clears 4.5:1 in both themes. */
 .ds-field[data-invalid] .ds-help { color: color-mix(in srgb, var(--ds-danger) 60%, var(--ds-text)); }
 .ds-input, .ds-textarea, .ds-select {
-  width: 100%; padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface);
+  width: 100%; padding: var(--ds-control-pad-y) var(--ds-space-4); background: var(--ds-surface);
   color: var(--ds-text); border: 1px solid var(--ds-border-control); border-radius: var(--ds-radius-md);
   transition: border-color var(--ds-dur) var(--ds-ease);
 }

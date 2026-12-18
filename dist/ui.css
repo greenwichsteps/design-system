@@ -412,10 +412,10 @@ html:has(.ds-savebar) { scroll-padding-bottom: 5rem; }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
   /* GRE-645: the label sits optically centred, 1px above the line box's middle (2px until v0.17.2,
      which read high).
-     GRE-736: the same line box, padding and border as .ds-input (line-height 1.5, --ds-space-3, 1px),
-     so a button is as tall as the field beside it (50px at 16px) at any font size. The half-leading
-     is equal above and below, so the 1px optical shift still holds. */
-  padding: calc(var(--ds-space-3) - 1px) var(--ds-space-4) calc(var(--ds-space-3) + 1px); border: 1px solid transparent;
+     GRE-736: the same line box, padding and border as .ds-input (line-height 1.5, --ds-control-pad-y,
+     1px), so a button is as tall as the field beside it (44px at 16px since v0.18.0) at any font
+     size. The half-leading is equal above and below, so the 1px optical shift still holds. */
+  padding: calc(var(--ds-control-pad-y) - 1px) var(--ds-space-4) calc(var(--ds-control-pad-y) + 1px); border: 1px solid transparent;
   border-radius: var(--ds-radius-md); font-weight: 500; line-height: 1.5; cursor: pointer;
   background: transparent;
   transition: background var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease);
@@ -537,7 +537,7 @@ html:has(.ds-savebar) { scroll-padding-bottom: 5rem; }
 /* The raw danger tone is 3.2 to 4.3:1 as text; mixed 60/40 into the text colour it clears 4.5:1 in both themes. */
 .ds-field[data-invalid] .ds-help { color: color-mix(in srgb, var(--ds-danger) 60%, var(--ds-text)); }
 .ds-input, .ds-textarea, .ds-select {
-  width: 100%; padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface);
+  width: 100%; padding: var(--ds-control-pad-y) var(--ds-space-4); background: var(--ds-surface);
   color: var(--ds-text); border: 1px solid var(--ds-border-control); border-radius: var(--ds-radius-md);
   transition: border-color var(--ds-dur) var(--ds-ease);
 }
