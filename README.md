@@ -2,6 +2,14 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.17.1: hidden means hidden, dashboard corners on sign-in, the field row's breakpoint
+
+Three visible changes, each a fix to v0.17.0's dashboard patterns.
+
+- **Hidden means hidden, on every element.** The reset adds `[hidden]:not([hidden="until-found" i]) { display: none !important; }`. The browser's own `[hidden]` rule loses to any author rule that sets `display`, so a hidden `.ds-message__close` (`display: grid`) or `.ds-btn` (`inline-flex`) used to draw anyway, and a consumer's `display: block` on `.ds-help` left a hidden hint taking space. `!important` is what lets one base rule outrank every component's `display`; the kit sets `display` `!important` nowhere else. `hidden="until-found"` is left to the browser, which keeps its box for find-in-page. A consumer can no longer show an element marked `hidden` with CSS: remove the attribute instead.
+- **The sign-in shell has the dashboard's corners.** `.ds-auth` is in the app scope wherever `.ds-app-scope` is: the radius tokens (8px and 12px, not 10px and 16px), the 16px lede, and, below 720px, 44px small buttons and lone link-buttons. No opt-in class is needed.
+- **`.ds-fieldrow` is one column at 720px**, the kit's phone breakpoint, where the app shell goes to one column, instead of at 600px. Every width ui.css breaks at is now one of the exported `breakpoints`.
+
 ## v0.17.0: dashboard patterns
 
 The application-screen patterns Burnside's admin and Hosted each wrote for themselves, with the values they drew, so moving a screen onto them changes nothing on screen. Spacing and structure only: colour comes from the theme's tokens.

@@ -122,8 +122,8 @@ describe("app set: stack and radius scope", () => {
     expect(hits).toEqual([]);
   });
 
-  it("tightens the radii inside .ds-app and .ds-app-scope only", () => {
-    const sel = ":where(.ds-app, .ds-app-scope)";
+  it("tightens the radii inside .ds-app, .ds-app-scope and the sign-in shell only", () => {
+    const sel = ":where(.ds-app, .ds-app-scope, .ds-auth)";
     const hits = flatRules.filter((r) => r.raw === sel);
     expect(hits).toHaveLength(1);
     expect(decls(hits[0].body)).toEqual({ "--ds-radius-md": "8px", "--ds-radius-lg": "12px" });
@@ -295,7 +295,7 @@ describe("app set: page header and list", () => {
     expect(hits).toHaveLength(1);
     // :is(), at two classes, so it beats type.css's one-class .ds-lede, which sorts after app.css.
     // Compared as text: the selector list is split on every comma, including the one inside :is().
-    expect(hits[0].raw.replace(/\s+/g, " ")).toBe(".ds-pagehead .ds-lede, :is(.ds-app, .ds-app-scope) .ds-lede");
+    expect(hits[0].raw.replace(/\s+/g, " ")).toBe(".ds-pagehead .ds-lede, :is(.ds-app, .ds-app-scope, .ds-auth) .ds-lede");
     expect(decls(hits[0].body)["font-size"]).toBe("var(--ds-text-base)");
     // The marketing lede is left alone.
     expect(flat(".ds-lede")["font-size"]).toBe("var(--ds-text-lg)");

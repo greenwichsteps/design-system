@@ -21,6 +21,15 @@ a { color: inherit; }
    colour) and drops a box-shadow, so the tint ring left High Contrast users with no indicator,
    and at 14% alpha it measured 1.16:1 to 1.19:1 everywhere else. */
 :focus-visible { outline: 3px solid var(--ds-focus-color); outline-offset: 2px; }
+/* GRE-738, GRE-739. Hidden means hidden, on every element. The browser's own [hidden] rule is in the
+   user-agent origin, so any author rule that sets display (a .ds-btn's inline-flex, a close button's
+   grid) beats it at any specificity and the element draws anyway. !important is the one way a base
+   rule can outrank every component's display: an important declaration beats every normal one,
+   whatever its specificity or order. The kit sets display !important nowhere else
+   (test/base-fixes.spec.ts). hidden="until-found" is left out, as the browser leaves it out: that
+   element is found by find-in-page and revealed, so it must keep its box, hidden by
+   content-visibility instead. The value is matched case-insensitively, as the browser does. */
+[hidden]:not([hidden="until-found" i]) { display: none !important; }
 
 
 /* app.css */
@@ -48,9 +57,11 @@ a { color: inherit; }
 
 /* Application screens use tighter corners than the marketing site. The tokens are
    overridden here so every component inside inherits them with no extra class. The
-   scope is its own class too, so a card outside the grid shell (a sign-in screen) can
-   opt in with .ds-app-scope. :where() keeps the specificity at zero. */
-:where(.ds-app, .ds-app-scope) {
+   scope is its own class too, so a card outside the grid shell can opt in with
+   .ds-app-scope. The sign-in shell (.ds-auth) is an app screen, so it is in the scope
+   wherever .ds-app-scope is, with no opt-in (GRE-739). :where() keeps the specificity
+   at zero. */
+:where(.ds-app, .ds-app-scope, .ds-auth) {
   --ds-radius-md: 8px;
   --ds-radius-lg: 12px;
 }
@@ -224,7 +235,7 @@ a { color: inherit; }
    in the app scope, so a screen outside the shell that opts in with .ds-app-scope gets it too. :is(), not
    :where(): app.css sorts before type.css, so at one class the marketing size would win. */
 .ds-pagehead .ds-lede,
-:is(.ds-app, .ds-app-scope) .ds-lede { font-size: var(--ds-text-base); }
+:is(.ds-app, .ds-app-scope, .ds-auth) .ds-lede { font-size: var(--ds-text-base); }
 .ds-pagehead__actions {
   display: flex;
   flex-wrap: wrap;
@@ -309,8 +320,8 @@ a { color: inherit; }
    button that stands alone (one inside a sentence keeps the sentence's line). Scoped to the app,
    because a marketing nav fits its small buttons to the pixel at 320px. */
 @media (max-width: 720px) {
-  :where(.ds-app, .ds-app-scope) :is(.ds-btn--sm, .ds-sidenav__item) { min-block-size: var(--ds-tap-min); }
-  :where(.ds-app, .ds-app-scope) :is(div, li) > .ds-link:where(button):only-child { min-block-size: var(--ds-tap-min); display: inline-flex; align-items: center; }
+  :where(.ds-app, .ds-app-scope, .ds-auth) :is(.ds-btn--sm, .ds-sidenav__item) { min-block-size: var(--ds-tap-min); }
+  :where(.ds-app, .ds-app-scope, .ds-auth) :is(div, li) > .ds-link:where(button):only-child { min-block-size: var(--ds-tap-min); display: inline-flex; align-items: center; }
 }
 /* GRE-736. Under 460px a list inside a settings section pads its rows less, or a row's buttons get
    about 210px at 375px and stack one per line. */
@@ -565,13 +576,13 @@ fieldset.ds-field > legend { padding: 0; margin-block-end: var(--ds-space-2); }
 /* GRE-736, v0.17.0. A row of fields and one action, as a search form: a field that sizes to its
    content (a select), a field that takes the slack, and a button. Each .ds-field spans the row's
    three lines as a subgrid, so the labels share a line, the controls the next (the button level with
-   them) and the help the last. A select may shrink, truncating a long option. Under 600px it is one
-   column in source order. */
+   them) and the help the last. A select may shrink, truncating a long option. At the kit's phone
+   breakpoint (720px, where the app shell goes to one column) it is one column in source order. */
 .ds-fieldrow { display: grid; grid-template-columns: minmax(0, max-content) minmax(12rem, 1fr) auto; column-gap: var(--ds-space-3); row-gap: var(--ds-space-2); align-items: start; }
 .ds-fieldrow > .ds-field { grid-row: span 3; display: grid; grid-template-rows: subgrid; }
 .ds-fieldrow > .ds-btn { grid-row: 2; grid-column: 3; }
 .ds-fieldrow .ds-select { inline-size: 100%; min-inline-size: 0; }
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .ds-fieldrow { grid-template-columns: minmax(0, 1fr); }
   .ds-fieldrow > .ds-field { grid-row: auto; grid-template-rows: none; }
   .ds-fieldrow > .ds-btn { grid-row: auto; grid-column: auto; justify-self: start; }

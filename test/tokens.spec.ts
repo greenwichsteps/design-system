@@ -111,4 +111,13 @@ describe("breakpoints", () => {
     expect(ui).toContain("@media (max-width: 460px)");
     expect(ui).toContain("@media (max-width: 720px)");
   });
+
+  // GRE-739, v0.17.1. The field row broke at a 600px of its own, a width no script could ask for.
+  it("are the only widths any query in ui.css breaks at", () => {
+    const ui = read("dist/ui.css");
+    const allowed = new Set([`max-width: ${breakpoints.narrow}px`, `max-width: ${breakpoints.phone}px`, `min-width: ${breakpoints.phone + 1}px`, `max-width: ${breakpoints.wide - 1}px`]);
+    const widths = [...ui.matchAll(/@media[^{]*/g)].flatMap((m) => [...m[0].matchAll(/\((m(?:in|ax)-width)\s*:\s*([^)]*)\)/g)].map((w) => `${w[1]}: ${w[2]!.trim()}`));
+    expect(widths.length).toBeGreaterThan(10);
+    expect(widths.filter((w) => !allowed.has(w))).toEqual([]);
+  });
 });

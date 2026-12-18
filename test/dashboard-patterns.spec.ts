@@ -11,7 +11,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 const ui = strip(readFileSync(join(root, "dist/ui.css"), "utf8"));
 const all = rules(ui);
-const NARROW = "(max-width: 600px)";
+// GRE-739, v0.17.1: the field row stacks at the kit's phone breakpoint, where the app shell goes to one column.
+const PHONE = "(max-width: 720px)";
 
 function at(selector: string, media = ""): Record<string, string> {
   const hits = all.filter((r) => r.selector === selector && r.media === media);
@@ -167,10 +168,10 @@ describe("v0.17.0 field row", () => {
     expect(at(".ds-fieldrow .ds-select")).toEqual({ "inline-size": "100%", "min-inline-size": "0" });
   });
 
-  it("is one column in source order under 600px", () => {
-    expect(at(".ds-fieldrow", NARROW)).toEqual({ "grid-template-columns": "minmax(0, 1fr)" });
-    expect(at(".ds-fieldrow > .ds-field", NARROW)).toEqual({ "grid-row": "auto", "grid-template-rows": "none" });
-    expect(at(".ds-fieldrow > .ds-btn", NARROW)).toEqual({ "grid-row": "auto", "grid-column": "auto", "justify-self": "start" });
+  it("is one column in source order at the phone breakpoint, 720px", () => {
+    expect(at(".ds-fieldrow", PHONE)).toEqual({ "grid-template-columns": "minmax(0, 1fr)" });
+    expect(at(".ds-fieldrow > .ds-field", PHONE)).toEqual({ "grid-row": "auto", "grid-template-rows": "none" });
+    expect(at(".ds-fieldrow > .ds-btn", PHONE)).toEqual({ "grid-row": "auto", "grid-column": "auto", "justify-self": "start" });
   });
 });
 
