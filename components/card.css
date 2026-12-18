@@ -1,3 +1,12 @@
 .ds-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); padding: var(--ds-space-5); }
 .ds-card--pop { box-shadow: var(--ds-shadow-pop); border-color: transparent; }
 .ds-card__title { font-size: var(--ds-text-lg); font-weight: 500; margin-bottom: var(--ds-space-2); }
+/* GRE-736. A bare <h3> in a card sits space-2 above the copy, the margin .ds-card__title uses,
+   without taking that title's type. */
+.ds-card > h3 { margin-bottom: var(--ds-space-2); }
+/* GRE-736. --column lays a card out as a column with a space-2 gap. The second-to-last child grows,
+   so a button that ends each card in a row lines up across the row, and every card keeps the same
+   clearance above its button however tall the row gets. */
+.ds-card--column { display: flex; flex-direction: column; gap: var(--ds-space-2); }
+.ds-card--column > :nth-last-child(2) { flex: 1 1 auto; }
+.ds-card--column > .ds-btn { margin-top: var(--ds-space-2); align-self: flex-start; }

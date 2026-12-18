@@ -3,6 +3,8 @@
 .ds-h2 { font-family: var(--ds-font-display); font-size: var(--ds-text-2xl); font-weight: 400; line-height: 1.1; }
 .ds-prose { max-width: var(--ds-measure-prose); }
 .ds-prose p { margin-bottom: var(--ds-space-4); }
+/* GRE-736. Headings in prose take the same space-4 under them as its paragraphs. */
+.ds-prose :is(h1, h2, h3) { margin-bottom: var(--ds-space-4); }
 .ds-quote { font-family: var(--ds-font-serif-text); font-size: var(--ds-text-xl); font-weight: 400; font-style: italic; border-left: 2px solid var(--ds-accent); padding-left: var(--ds-space-4); }
 /* The one sentence under a heading. No width or alignment of its own: the context decides. */
 .ds-lede { font-size: var(--ds-text-lg); color: var(--ds-text-muted); line-height: 1.4; margin-top: var(--ds-space-3); }

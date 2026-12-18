@@ -176,11 +176,12 @@ describe("text roles in the published stylesheet", () => {
   });
 
   // type.css sorts after hero.css in ui.css, so a new rule that also matched the
-  // hero lede would silently win. The hero is pinned byte-for-byte to v0.7.1.
-  it("leaves the hero lede exactly as v0.7.1 shipped it", () => {
+  // hero lede would silently win. The hero lede is pinned byte-for-byte: v0.7.1's rule, with the
+  // measure moved from 46ch to the 52ch lede token in v0.16.0 (GRE-736).
+  it("leaves the hero lede exactly as v0.16.0 ships it", () => {
     const r = rules(read("dist/ui.css")).filter((x) => x.selectors.includes(".ds-hero__lede"));
     expect(r).toHaveLength(1);
-    expect(r[0].body.trim()).toBe("color: var(--ds-text-muted); max-width: 46ch; margin: var(--ds-space-4) auto 0;");
+    expect(r[0].body.trim()).toBe("color: var(--ds-text-muted); max-width: var(--ds-measure-lede); margin: var(--ds-space-4) auto 0;");
   });
 });
 
