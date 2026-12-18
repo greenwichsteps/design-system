@@ -2,6 +2,18 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.15.0: layout primitives
+
+Classes that Burnside's website, dashboard and Hosted each wrote for themselves. Each one has the values those pages used, so moving a page onto them changes nothing on screen.
+
+- **`.ds-cluster`, things in a line.** A row that wraps when it runs out of room, starts at the left and centres its items on one another, with a space-3 gap. `--tight` closes the gap between wrapped rows to space-2, `--between` pushes the first and last items to the ends, and `--fill` shares the row equally among its items, one per row under 460px. It sets no margin, so in a `.ds-stack` it keeps the stack's gap.
+- **`.ds-sr-only`** is read by a screen reader and not drawn: a 1px clipped box, still in the tab order and the accessibility tree, so it works on a hidden radio or a group's `<legend>`.
+- **`.ds-only-light` / `.ds-only-dark`** pin one of a pair of images to each theme, by `[data-theme]`, for a wordmark drawn in light and dark ink.
+- **`.ds-h3` and `.ds-h4`**, sans headings below `.ds-h2`, at weight 700: the sans ships 400, 500 and 700, so a 600 already drew at 700. `.ds-h3` is 1.17rem (18.72px at 16px), the size a browser gives a bare `<h3>`, which the pages these replace drew. `.ds-h4` is the body size. Neither sets a margin or a line height.
+- **`.ds-numbered`**, a numbered list whose numbers sit at the content edge and whose wrapped lines hang under the text. Give the list `role="list"`. No margin of its own.
+- **`.ds-disclosure`**, a `<details>` whose `<summary>` is a row with a chevron at its end that turns when it opens. `.ds-disclosure__title` is 700 and drops a `.ds-card__title`'s bottom margin when it sits on one.
+- **`.ds-btn--block`**, a button as wide as its container.
+
 ## v0.14.0: tokens for what the sites hard-coded
 
 Every new token equals the value the sites wrote by hand, so this release changes nothing on screen.
