@@ -68,7 +68,7 @@ describe("chrome scale", () => {
   // (founder, 2026-12-18: "lift 1px in the design system overall"), so .ds-btn lifts 1px, as --sm does.
   it("lifts .ds-btn's label 1px, and keeps the button's height", () => {
     const decls = rule(read("components/button.css"), ".ds-btn");
-    expect(decls).toMatch(/padding:\s*calc\(var\(--ds-space-3\) - 1px\)\s+var\(--ds-space-4\)\s+calc\(var\(--ds-space-3\) \+ 1px\)\s*;/);
+    expect(decls).toMatch(/padding:\s*calc\(var\(--ds-control-pad-y\) - 1px\)\s+var\(--ds-space-4\)\s+calc\(var\(--ds-control-pad-y\) \+ 1px\)\s*;/);
   });
 
   it("lifts .ds-btn--sm's label 1px, and keeps the button's height", () => {

@@ -43,11 +43,14 @@
   --ds-space-1: 4px; --ds-space-2: 8px; --ds-space-3: 12px; --ds-space-4: 16px;
   --ds-space-5: 24px; --ds-space-6: 32px; --ds-space-8: 48px; --ds-space-9: 56px; --ds-space-10: 64px;
   --ds-space-12: 80px;
-  /* GRE-736. Sizes. A finger needs 44px. A control is as tall as a field: its line box, 12px of
-     padding above and below, and a 1px border each side. 1lh resolves where the token is used, so
-     it is 50px at 16px and follows the font size. */
+  /* GRE-736. Sizes. A finger needs 44px. A control is as tall as a field: its line box,
+     --ds-control-pad-y above and below, and a 1px border each side. 1lh resolves where the token is
+     used, so it follows the font size. v0.18.0 (founder, 2026-12-18): 9px, so a control
+     is 44px at 16px, the common height for a site's buttons and fields and a finger's 44px; it was
+     12px (50px). Buttons and fields take their padding from this one token, so they stay equal. */
   --ds-tap-min: 44px;
-  --ds-control-h: calc(1lh + 2 * var(--ds-space-3) + 2px);
+  --ds-control-pad-y: 9px;
+  --ds-control-h: calc(1lh + 2 * var(--ds-control-pad-y) + 2px);
   /* Elevation / motion */
   --ds-shadow-pop: 0 12px 40px rgba(18,19,23,0.16);
   --ds-shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
