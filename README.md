@@ -2,6 +2,21 @@
 
 A shared, themeable, CSS-first design system for the Greenwich Steps family of products: install with `pnpm install`, build the published CSS/JS output with `pnpm build`, run the test suite with `pnpm test`, and consume it in another project as a git dependency pinned to a tag (e.g. `"@greenwichsteps/design-system": "github:greenwichsteps/design-system#v0.1.0"`), which resolves via its `prepare` script so `dist/` is built automatically on install.
 
+## v0.17.0: dashboard patterns
+
+The application-screen patterns Burnside's admin and Hosted each wrote for themselves, with the values they drew, so moving a screen onto them changes nothing on screen. Spacing and structure only: colour comes from the theme's tokens.
+
+- **`.ds-auth`, the sign-in shell**, for a screen outside `.ds-app`: three rows a screen tall (a header, the column centred in the space left, a footer). `.ds-auth__box` is the column, at `--ds-measure-column`; a `.ds-h1` in it is centred and stands space-5 off a card, or space-3 above an intro, which then stands space-5 off the card. A `.ds-lede` in the shell is body size and centred. `.ds-auth__mark` is the header's wordmark at `--ds-brand-nav-h`, `.ds-auth__action` centres a lone action, and `.ds-auth__links` centres the footer's links. The header and footer are plain children and take no class of their own. The shell does not opt into `.ds-app-scope`, so its corners are the marketing radii.
+- **`.ds-app__brand`**, the sidebar's brand: a button or link with its chrome stripped, inset to the side-nav text, its image at the theme's `--ds-brand-side-h`, and level with the menu button in `.ds-app__bar`.
+- **List rows.** `.ds-list__row--link` makes a whole row the hit area of its `.ds-list__link` (one control for the keyboard and a screen reader, stretched over the row by its `::after`) and tints it on hover. `.ds-list__link` is the row's name, bold, a `<button>` drawn as a link. `.ds-list__extra` is a full-width line under a row's cells that takes no line when empty.
+- **`.ds-crumbs`**, a breadcrumb: an `<ol>` in small text with a muted slash between items.
+- **`.ds-field--inline`**, a field on one line: the input takes the slack, its action sits beside it, and a hint takes the whole line under the input.
+- **`.ds-savebar`**, a form's Save that sticks to the window's bottom edge, the status region taking the slack. While one is on the page, `html` takes `scroll-padding-bottom: 5rem` so a field scrolled into view stops above it.
+- **`.ds-fieldrow`**, a search form's row: a field sized to its content, a field taking the slack, and a button level with the controls, with labels, controls and help each on a shared line (subgrid). One column under 600px.
+- **`.ds-choices` / `.ds-choice`**, a radio group drawn as equal outlined tiles, the chosen one edged in the accent. The native radio stays the control.
+- **`.ds-color`**, an `<input type="color">` drawn as a control as tall as a field; faded and `not-allowed` when disabled.
+- **`.ds-message--float`** floats its live region's `.ds-message` at the top of the window, over the page, with the pop shadow. **`.ds-message__close`** is its 44px close in the top-right corner.
+
 ## v0.16.0: site patterns
 
 The marketing-page patterns Burnside's website wrote for itself, with the values it drew.
